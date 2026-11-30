@@ -1,4 +1,4 @@
-# Unity .gitattributes Template
+    # Unity .gitattributes Template
 # Source: https://github.com/gitattributes/gitattributes/blob/master/Unity.gitattributes
 # Last synced: 2026-02-04
 # License: MIT
@@ -169,6 +169,8 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+*Terrain*.asset         lfs
+Assets/Terrain/*.asset  lfs
 
 *.wlt linguist-documentation
 

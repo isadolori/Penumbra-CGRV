@@ -20,11 +20,15 @@ public class PlayerController : MonoBehaviour
     public LayerMask terrainLayer;
     public Rigidbody rb;
     public SpriteRenderer sr;
+    public Animator anim;
 
     void Start()
     {
         if (rb == null) 
             rb = gameObject.GetComponent<Rigidbody>();
+
+        if (anim == null)
+            anim = gameObject.GetComponent<Animator>(); 
         
         rb.freezeRotation = true;
     }
@@ -35,6 +39,7 @@ public class PlayerController : MonoBehaviour
 
         RaycastHit hit;
         Vector3 origin = transform.position + Vector3.up * 0.1f; 
+        float currentMoveMagnitude = 0f;
         //origin.y += 1;
 
         bool groundFound = Physics.Raycast(origin, Vector3.down, out hit, groundCheckDistance + 0.1f, terrainLayer);
@@ -65,6 +70,7 @@ public class PlayerController : MonoBehaviour
                 //rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
                 targetVelocity.y = jumpForce;
             }
+            currentMoveMagnitude = Mathf.Abs(x);
         }
         else if (currentMode == GameMode.TopDown)
         {
@@ -87,6 +93,8 @@ public class PlayerController : MonoBehaviour
             {
                 targetVelocity = new Vector3(x * speed, -5f, y * speed);
             }
+
+            currentMoveMagnitude = new Vector3(x, y).magnitude;
         }
 
         //rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
@@ -101,8 +109,16 @@ public class PlayerController : MonoBehaviour
             sr.flipX = false;
         }
 
+       
+        if (anim != null)
+        {
+            anim.SetFloat("Speed", currentMoveMagnitude);
+            anim.SetBool("IsGrounded", isGrounded); 
+        }
+
         float verticalVelocity = (currentMode == GameMode.Platformer) ? rb.linearVelocity.y : 0f;
         rb.linearVelocity = new Vector3(x * speed, verticalVelocity, y * speed);
+     
     }
 
     private float GetAxis(UnityEngine.InputSystem.Controls.KeyControl positiveKey, UnityEngine.InputSystem.Controls.KeyControl negativeKey)

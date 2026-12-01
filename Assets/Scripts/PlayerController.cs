@@ -20,11 +20,16 @@ public class PlayerController : MonoBehaviour
     public LayerMask terrainLayer;
     public Rigidbody rb;
     public SpriteRenderer sr;
+    public Animator anim; 
 
     void Start()
     {
         if (rb == null) 
             rb = gameObject.GetComponent<Rigidbody>();
+        
+        if (anim == null)
+          
+            anim = GetComponentInChildren<Animator>();
         
         rb.freezeRotation = true;
     }
@@ -35,7 +40,6 @@ public class PlayerController : MonoBehaviour
 
         RaycastHit hit;
         Vector3 origin = transform.position + Vector3.up * 0.1f; 
-        //origin.y += 1;
 
         bool groundFound = Physics.Raycast(origin, Vector3.down, out hit, groundCheckDistance + 0.1f, terrainLayer);
         isGrounded = groundFound;
@@ -48,7 +52,6 @@ public class PlayerController : MonoBehaviour
 
         if (currentMode == GameMode.Platformer)
         {
-            //y = 0f;
             rb.useGravity = true;
             Vector3 moveDir = new Vector3(x, 0f, 0f);
 
@@ -62,7 +65,6 @@ public class PlayerController : MonoBehaviour
 
             if (kb.spaceKey.wasPressedThisFrame && isGrounded)
             {
-                //rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
                 targetVelocity.y = jumpForce;
             }
         }
@@ -70,13 +72,6 @@ public class PlayerController : MonoBehaviour
         {
             rb.useGravity = false;
             Vector3 moveDir = new Vector3(x, 0f, y);
-
-            //if (groundFound && hit.collider != null)
-            //{
-            //    Vector3 movePos = transform.position;
-            //    movePos.y = hit.point.y + grountDist;
-            //    transform.position = movePos;
-            //}
 
             if (isGrounded)
             {
@@ -89,9 +84,9 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        //rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         rb.linearVelocity = targetVelocity;
 
+        // Vira o sprite para esquerda/direita
         if (x < 0)
         {
             sr.flipX = true;
@@ -101,8 +96,20 @@ public class PlayerController : MonoBehaviour
             sr.flipX = false;
         }
 
-        float verticalVelocity = (currentMode == GameMode.Platformer) ? rb.linearVelocity.y : 0f;
-        rb.linearVelocity = new Vector3(x * speed, verticalVelocity, y * speed);
+     
+        AtualizarAnimacao(x, y);
+    }
+
+    private void AtualizarAnimacao(float x, float y)
+    {
+        if (anim == null) return;
+
+        
+        bool isMoving = (currentMode == GameMode.Platformer) 
+            ? Mathf.Abs(x) > 0.01f 
+            : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
+
+        anim.SetBool("IsRunning", isMoving);
     }
 
     private float GetAxis(UnityEngine.InputSystem.Controls.KeyControl positiveKey, UnityEngine.InputSystem.Controls.KeyControl negativeKey)

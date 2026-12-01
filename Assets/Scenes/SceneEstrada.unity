@@ -166,7 +166,7 @@ Terrain:
   m_GameObject: {fileID: 58762383}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 1d2eb1603c634744798d81d6ef2001c7, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -1644,6 +1644,7 @@ GameObject:
   - component: {fileID: 1090610648}
   - component: {fileID: 1090610647}
   - component: {fileID: 1090610650}
+  - component: {fileID: 1090610651}
   m_Layer: 0
   m_Name: Npc_Lia
   m_TagString: Untagged
@@ -1727,7 +1728,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 5ca3c27d0008d0b42b0d74e881b0bba3, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -1737,6 +1738,29 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1090610651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1090610645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a279daa100644eb93b395540d484cfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Penumbra.Dialogue.LiaDialoguePrototype
+  player: {fileID: 309790405}
+  interactionDistance: 2
+  visual: {fileID: 975557253}
+  faceCamera: 0
+  lettersPerSecond: 35
+  pauseWorldDuringDialogue: 1
+  objective: "Encontre a pe\xE7a da lanterna perto da passagem."
+  aoIniciarMissao:
+    m_PersistentCalls:
+      m_Calls: []
+  molduraDialogo: {fileID: 4567298598502439368, guid: 573472bdaa103844d9138a7cf23d7646, type: 3}
 --- !u!1 &1104092882
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,7 +2139,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: fa8ecb4ebfcf24c4481cc24e0b81cd04, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -14,6 +15,10 @@ public class LampPuzzle : MonoBehaviour
     [Tooltip("Elemento 0 = lâmpada quebrada. Depois, 1 sprite para cada peça encaixada.")]
     public Sprite[] stageSprites;
 
+    [Header("Configuração de Vitória")]
+    [Tooltip("Tempo em segundos para admirar a lâmpada antes de chamar o evento final.")]
+    public float delayAfterSolved = 3.0f;
+
     [HideInInspector] public bool isSolved = false;
     private int currentIndex = 0;
 
@@ -29,7 +34,7 @@ public class LampPuzzle : MonoBehaviour
             if (pieces[i] != null)
                 pieces[i].gameObject.SetActive(i == 0);
         }
-
+        
         UpdateBackground();
     }
 
@@ -65,6 +70,13 @@ public class LampPuzzle : MonoBehaviour
         Debug.Log("Lâmpada consertada!");
 
         if (completedLamp) completedLamp.SetActive(true);
+        StartCoroutine(WaitAndTriggerSolved());
+    }
+
+    IEnumerator WaitAndTriggerSolved()
+    {
+        yield return new WaitForSeconds(delayAfterSolved);
         onPuzzleSolved?.Invoke();
     }
+    
 }

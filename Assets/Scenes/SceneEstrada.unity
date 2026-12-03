@@ -154,9 +154,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 63, y: -277}
-  m_SizeDelta: {x: 0.9363, y: 1.4694}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 423, y: -498}
+  m_SizeDelta: {x: 3.9335, y: 2.826}
+  m_Pivot: {x: 0.5, y: 0.49999994}
 --- !u!114 &96033907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,7 +177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -258692476, guid: 82a53b2a98a2a8246a32967373015cec, type: 3}
+  m_Sprite: {fileID: 3108045268590824978, guid: f5ed3d0756c34564ba0e2d83690e6ee3, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -209,8 +209,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatablePiece
   slot: {fileID: 1400043894}
   snapDistance: 60
-  correctAngle: 0
-  rotationStep: 90
+  correctAngle: -100
+  rotationStep: 100
   randomizeOnStart: 1
   puzzle: {fileID: 2077626757}
 --- !u!1 &185169767
@@ -248,9 +248,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -98, y: -277}
-  m_SizeDelta: {x: 0.9363, y: 1.4694}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -797, y: -200}
+  m_SizeDelta: {x: 3.9335, y: 2.826}
+  m_Pivot: {x: 0.5, y: 0.49999994}
 --- !u!114 &185169769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,7 +271,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1490727221, guid: 82a53b2a98a2a8246a32967373015cec, type: 3}
+  m_Sprite: {fileID: 4234913491872657076, guid: f17d63008c27f444987acb4a19966463, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -303,8 +303,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatablePiece
   slot: {fileID: 1250383898}
   snapDistance: 60
-  correctAngle: 0
-  rotationStep: 90
+  correctAngle: -30
+  rotationStep: 30
   randomizeOnStart: 1
   puzzle: {fileID: 2077626757}
 --- !u!1 &200250299
@@ -342,9 +342,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 216, y: -277}
-  m_SizeDelta: {x: 0.9363, y: 1.4694}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 433.2456, y: 101}
+  m_SizeDelta: {x: 3.4458, y: 1.9725}
+  m_Pivot: {x: 0.5, y: 0.49999994}
 --- !u!114 &200250301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -365,7 +365,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1223543128, guid: 82a53b2a98a2a8246a32967373015cec, type: 3}
+  m_Sprite: {fileID: 5605299586859468813, guid: 26a50d22dcfc97e4e80aab9908056a16, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -397,8 +397,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatablePiece
   slot: {fileID: 2039643868}
   snapDistance: 60
-  correctAngle: 0
-  rotationStep: 90
+  correctAngle: 60
+  rotationStep: -60
   randomizeOnStart: 1
   puzzle: {fileID: 2077626757}
 --- !u!1 &309790401
@@ -518,7 +518,6 @@ GameObject:
   - component: {fileID: 373336804}
   - component: {fileID: 373336806}
   - component: {fileID: 373336805}
-  - component: {fileID: 373336807}
   m_Layer: 5
   m_Name: Lamp
   m_TagString: Untagged
@@ -546,10 +545,10 @@ RectTransform:
   - {fileID: 2039643868}
   m_Father: {fileID: 2077626754}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: -1820, y: -980}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &373336805
 MonoBehaviour:
@@ -589,32 +588,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 373336803}
   m_CullTransparentMesh: 1
---- !u!114 &373336807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 373336803}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a5775aaf17045d4395352cfe7654df1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LampPuzzle
-  pieces:
-  - {fileID: 876845488}
-  - {fileID: 185169772}
-  - {fileID: 2089566475}
-  - {fileID: 96033910}
-  - {fileID: 1067453093}
-  - {fileID: 200250304}
-  completedLamp: {fileID: 0}
-  onPuzzleSolved:
-    m_PersistentCalls:
-      m_Calls: []
-  lampBackground: {fileID: 0}
-  stageSprites: []
-  isSolved: 0
 --- !u!1 &446644532 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4093598472609808602, guid: c13263f1f05170f4e849875cee5c46d0, type: 3}
@@ -1236,9 +1209,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -189, y: -277}
-  m_SizeDelta: {x: 0.9363, y: 1.4694}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -552.0965, y: -36.877197}
+  m_SizeDelta: {x: 3.9335, y: 2.826}
+  m_Pivot: {x: 0.5, y: 0.49999994}
 --- !u!114 &876845486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1259,7 +1232,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1149403324, guid: 82a53b2a98a2a8246a32967373015cec, type: 3}
+  m_Sprite: {fileID: 4991319674227118353, guid: da04112e656512e40a3706fad84a48c4, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1291,7 +1264,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatablePiece
   slot: {fileID: 1379747969}
   snapDistance: 60
-  correctAngle: 0
+  correctAngle: -90
   rotationStep: 90
   randomizeOnStart: 1
   puzzle: {fileID: 2077626757}
@@ -2062,9 +2035,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 140, y: -277}
-  m_SizeDelta: {x: 0.9363, y: 1.4694}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 647.8071, y: -181}
+  m_SizeDelta: {x: 3.3239, y: 2.5212}
+  m_Pivot: {x: 0.5, y: 0.49999994}
 --- !u!114 &1067453090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2085,7 +2058,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1349855275, guid: 82a53b2a98a2a8246a32967373015cec, type: 3}
+  m_Sprite: {fileID: 2542578316845661420, guid: a4cdbe8cfb8816848ae7d19150d86d68, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2117,8 +2090,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatablePiece
   slot: {fileID: 1375284083}
   snapDistance: 60
-  correctAngle: 0
-  rotationStep: 90
+  correctAngle: -30
+  rotationStep: 30
   randomizeOnStart: 1
   puzzle: {fileID: 2077626757}
 --- !u!1 &1090610645
@@ -2328,7 +2301,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1104092882}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
@@ -2566,7 +2539,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.53, y: -9.24}
+  m_AnchoredPosition: {x: 9.99, y: -18.8}
   m_SizeDelta: {x: 1.09889, y: 1.19525}
   m_Pivot: {x: 0.49999982, y: 0.5}
 --- !u!1 &1232930377
@@ -2717,7 +2690,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.33, y: -12.33}
+  m_AnchoredPosition: {x: 7.42, y: -28.08}
   m_SizeDelta: {x: 1.09889, y: 1.19525}
   m_Pivot: {x: 0.49999982, y: 0.5}
 --- !u!1 &1375284082
@@ -2752,7 +2725,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.02, y: -8.5}
+  m_AnchoredPosition: {x: 1.75, y: -15.33}
   m_SizeDelta: {x: 1.09889, y: 1.19525}
   m_Pivot: {x: 0.49999982, y: 0.5}
 --- !u!1 &1379747968
@@ -2787,7 +2760,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3.29, y: -11.91}
+  m_AnchoredPosition: {x: -7.66, y: -29.02}
   m_SizeDelta: {x: 1.09889, y: 1.19525}
   m_Pivot: {x: 0.49999982, y: 0.5}
 --- !u!1 &1400043893
@@ -2822,7 +2795,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.95, y: -4.01}
+  m_AnchoredPosition: {x: 9.86, y: -9.57}
   m_SizeDelta: {x: 1.09889, y: 1.19525}
   m_Pivot: {x: 0.49999982, y: 0.5}
 --- !u!1001 &1505410644
@@ -3201,7 +3174,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.88, y: -6.65}
+  m_AnchoredPosition: {x: -0.22, y: -21.03}
   m_SizeDelta: {x: 1.09889, y: 1.19525}
   m_Pivot: {x: 0.49999982, y: 0.5}
 --- !u!1001 &2053087835
@@ -3279,7 +3252,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2077626754
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3301,10 +3274,10 @@ RectTransform:
   - {fileID: 200250300}
   m_Father: {fileID: 2139150741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 48.3828, y: 176}
+  m_SizeDelta: {x: 2056.544, y: 1171.029}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2077626755
 MonoBehaviour:
@@ -3328,7 +3301,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 6424980969781673159, guid: b1e97f71c33cad046be31f55b445f580, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -3400,6 +3373,7 @@ MonoBehaviour:
   - {fileID: -2043939504574489021, guid: 1c0a1bd019c5f3d47bcc0fd203d97bcd, type: 3}
   - {fileID: 9087527786698277873, guid: 4790bb1d7a6b90147a57f956c28c9a6a, type: 3}
   - {fileID: 8684950186582719709, guid: 29dfcf229a49d2447a65ccd349918d73, type: 3}
+  delayAfterSolved: 2
   isSolved: 0
 --- !u!1 &2089566470
 GameObject:
@@ -3436,9 +3410,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -17, y: -277}
-  m_SizeDelta: {x: 0.9363, y: 1.4694}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -430, y: -490}
+  m_SizeDelta: {x: 3.4458, y: 2.6431}
+  m_Pivot: {x: 0.5, y: 0.49999994}
 --- !u!114 &2089566472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3459,7 +3433,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 624753446, guid: 82a53b2a98a2a8246a32967373015cec, type: 3}
+  m_Sprite: {fileID: 4873615958429130357, guid: 02f2ab3592c664c4c9d528bb120c96dc, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3491,8 +3465,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatablePiece
   slot: {fileID: 1211069926}
   snapDistance: 60
-  correctAngle: 0
-  rotationStep: 90
+  correctAngle: -40
+  rotationStep: 40
   randomizeOnStart: 1
   puzzle: {fileID: 2077626757}
 --- !u!1 &2096580965

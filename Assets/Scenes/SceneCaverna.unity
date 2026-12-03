@@ -455,7 +455,7 @@ MonoBehaviour:
       Wait: 1
       Time: 2
     Restrictions: 0
---- !u!1 &1278050883
+--- !u!1 &1028755261
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -463,42 +463,42 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1278050885}
-  - component: {fileID: 1278050884}
+  - component: {fileID: 1028755263}
+  - component: {fileID: 1028755262}
   m_Layer: 0
-  m_Name: PostProcessing
+  m_Name: Global Volume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1278050884
+--- !u!114 &1028755262
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1278050883}
+  m_GameObject: {fileID: 1028755261}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_EditorClassIdentifier: 
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 822e1ee9d4513994781b07927d6c825c, type: 2}
---- !u!4 &1278050885
+  sharedProfile: {fileID: 11400000, guid: 46b91b1fc03972d4681e7cc8711b4e4d, type: 2}
+--- !u!4 &1028755263
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1278050883}
+  m_GameObject: {fileID: 1028755261}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24.37375, y: 1.12451, z: 5.95463}
+  m_LocalPosition: {x: 43.954315, y: 21.950396, z: 41.521038}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3720,7 +3720,7 @@ SceneRoots:
   - {fileID: 1318496719}
   - {fileID: 1843841243}
   - {fileID: 1533202188}
-  - {fileID: 1278050885}
   - {fileID: 1875304707}
   - {fileID: 1859415925}
   - {fileID: 63001678}
+  - {fileID: 1028755263}

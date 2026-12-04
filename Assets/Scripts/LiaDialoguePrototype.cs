@@ -221,8 +221,6 @@ namespace Penumbra.Dialogue
 
         public void LiberarDialogoAposConserto()
         {
-            if (!completed || lanternaConsertada) return;
-                        lanternaConsertada = true;
             if (goalText != null)
                 goalText.gameObject.SetActive(false);
         }

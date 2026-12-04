@@ -119,6 +119,84 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &38721849
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 38721850}
+  - component: {fileID: 38721851}
+  m_Layer: 0
+  m_Name: Bolinhas Brilhantes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &38721850
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38721849}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &38721851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38721849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 953a8d366f5a06148b1aaeaa9df278fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BolinhasBrilhantes
+  lucy: {fileID: 309790405}
+  visualLucy: {fileID: 1232930378}
+  lia:
+  - {fileID: 2230028030291177739, guid: 2507901bd55c9744cb5f905fa300880f, type: 3}
+  - {fileID: -1474152962, guid: 2507901bd55c9744cb5f905fa300880f, type: 3}
+  - {fileID: -1102796613, guid: 2507901bd55c9744cb5f905fa300880f, type: 3}
+  - {fileID: -2070866045, guid: 2507901bd55c9744cb5f905fa300880f, type: 3}
+  - {fileID: -1650929470, guid: 2507901bd55c9744cb5f905fa300880f, type: 3}
+  - {fileID: -629416185, guid: 2507901bd55c9744cb5f905fa300880f, type: 3}
+  mara:
+  - {fileID: -2764445542203384333, guid: f9e0222fa7447c541b6da47318c291f8, type: 3}
+  - {fileID: 317224367, guid: f9e0222fa7447c541b6da47318c291f8, type: 3}
+  - {fileID: -895172942, guid: f9e0222fa7447c541b6da47318c291f8, type: 3}
+  - {fileID: 573328090, guid: f9e0222fa7447c541b6da47318c291f8, type: 3}
+  - {fileID: -1318127144, guid: f9e0222fa7447c541b6da47318c291f8, type: 3}
+  - {fileID: 1364170527, guid: f9e0222fa7447c541b6da47318c291f8, type: 3}
+  iris:
+  - {fileID: -4193262470913144330, guid: f8b5ed8ad83da804eaa7ec7dbe38d817, type: 3}
+  - {fileID: -1676101949, guid: f8b5ed8ad83da804eaa7ec7dbe38d817, type: 3}
+  - {fileID: -702801855, guid: f8b5ed8ad83da804eaa7ec7dbe38d817, type: 3}
+  - {fileID: -363334220, guid: f8b5ed8ad83da804eaa7ec7dbe38d817, type: 3}
+  - {fileID: 477597218, guid: f8b5ed8ad83da804eaa7ec7dbe38d817, type: 3}
+  - {fileID: 1956823135, guid: f8b5ed8ad83da804eaa7ec7dbe38d817, type: 3}
+  nora:
+  - {fileID: -5335011416195307663, guid: c444db7c664e453418f7dc859c117c75, type: 3}
+  - {fileID: 1413611690, guid: c444db7c664e453418f7dc859c117c75, type: 3}
+  - {fileID: 1538368746, guid: c444db7c664e453418f7dc859c117c75, type: 3}
+  - {fileID: -1436010808, guid: c444db7c664e453418f7dc859c117c75, type: 3}
+  - {fileID: -548140693, guid: c444db7c664e453418f7dc859c117c75, type: 3}
+  - {fileID: 1732888758, guid: c444db7c664e453418f7dc859c117c75, type: 3}
+  distancia: 0.7
+  altura: 1.2
+  velocidade: 6
+  tamanho: 0.65
 --- !u!1 &96033905
 GameObject:
   m_ObjectHideFlags: 0
@@ -4178,3 +4256,4 @@ SceneRoots:
   - {fileID: 722211946}
   - {fileID: 1138836959}
   - {fileID: 241226783}
+  - {fileID: 38721850}

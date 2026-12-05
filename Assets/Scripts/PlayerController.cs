@@ -20,7 +20,8 @@ public class PlayerController : MonoBehaviour
     public LayerMask terrainLayer;
     public Rigidbody rb;
     public SpriteRenderer sr;
-    public Animator anim; 
+    public Animator anim;
+    public RuntimeAnimatorController animatorComLanterna; // <-- NOVO
 
     void Start()
     {
@@ -28,10 +29,15 @@ public class PlayerController : MonoBehaviour
             rb = gameObject.GetComponent<Rigidbody>();
         
         if (anim == null)
-          
             anim = GetComponentInChildren<Animator>();
         
         rb.freezeRotation = true;
+
+   
+        // if (PlayerPrefs.GetInt("TemLanterna", 0) == 1)
+        // {
+        //     EquiparLanterna();
+        // }
     }
 
     void Update()
@@ -96,7 +102,6 @@ public class PlayerController : MonoBehaviour
             sr.flipX = false;
         }
 
-     
         AtualizarAnimacao(x, y);
     }
 
@@ -104,12 +109,23 @@ public class PlayerController : MonoBehaviour
     {
         if (anim == null) return;
 
-        
         bool isMoving = (currentMode == GameMode.Platformer) 
             ? Mathf.Abs(x) > 0.01f 
             : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
 
         anim.SetBool("IsRunning", isMoving);
+    }
+
+  
+    public void EquiparLanterna()
+    {
+        PlayerPrefs.SetInt("TemLanterna", 1);
+        PlayerPrefs.Save();
+
+        if (anim != null && animatorComLanterna != null)
+        {
+            anim.runtimeAnimatorController = animatorComLanterna;
+        }
     }
 
     private float GetAxis(UnityEngine.InputSystem.Controls.KeyControl positiveKey, UnityEngine.InputSystem.Controls.KeyControl negativeKey)

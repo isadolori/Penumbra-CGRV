@@ -86,10 +86,6 @@ public class RotatablePiece : MonoBehaviour,
             rect.position = slot.position;
             if (puzzle != null) puzzle.PieceCompleted(this);
         }
-        else
-        {
-            
-            rect.anchoredPosition = startPos;
-        }
+  
     }
 }

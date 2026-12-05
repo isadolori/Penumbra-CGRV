@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using UnityEngine.Playables;
 
 namespace Penumbra.Dialogue
 {
@@ -23,6 +24,10 @@ namespace Penumbra.Dialogue
         [SerializeField] private UnityEvent aoIniciarMissao = new UnityEvent();
         private bool lanternaConsertada;
         [SerializeField] private Sprite molduraDialogo;
+        [SerializeField] private UnityEvent aoEntregarLanterna = new UnityEvent();
+        private bool lanternaEntregue;
+        [SerializeField] private PlayableDirector diretorCutscene;
+        private bool emCutscene;
 
         private static readonly string[] Speakers = {
             "Lucy", "Lia", "Lucy", "Lia", "Lucy",
@@ -79,6 +84,7 @@ namespace Penumbra.Dialogue
         private void Update()
         {
             if (canvas == null) return;
+            if (canvas == null || emCutscene) return;
             var keyboard = Keyboard.current;
             if (isOpen)
             {
@@ -101,16 +107,38 @@ namespace Penumbra.Dialogue
                 difference.y = 0f;
                 nearby = difference.sqrMagnitude <= interactionDistance * interactionDistance;
             }
-            bool podeConversar = nearby && (!completed || lanternaConsertada);
-            promptText.gameObject.SetActive(podeConversar);
-            promptText.text = lanternaConsertada
-                ? "E - falar com Lia sobre a lanterna"
-                : "E - conversar com Lia";
-            if (podeConversar && keyboard != null && keyboard.eKey.wasPressedThisFrame)
+          bool podeConversar = nearby && (!completed || lanternaConsertada);
+            bool podeEntregar = nearby && lanternaConsertada && !lanternaEntregue;
+
+            promptText.gameObject.SetActive(podeConversar || podeEntregar);
+
+            if (podeEntregar)
             {
-                OpenDialogue();
+                promptText.text = "E - falar com Lia sobre a lanterna\n\nX - para dar a lanterna para Lia";
             }
-        }
+            else if (lanternaConsertada)
+            {
+                promptText.text = "E - falar com Lia sobre a lanterna";
+            }
+            else
+            {
+                promptText.text = "E - conversar com Lia";
+            }
+
+            if (keyboard != null)
+            {
+                if (podeConversar && keyboard.eKey.wasPressedThisFrame)
+                {
+                    OpenDialogue();
+                }
+                else if (podeEntregar && keyboard.xKey.wasPressedThisFrame)
+                {
+                    lanternaEntregue = true;
+                    aoEntregarLanterna.Invoke();
+                    IniciarCutscene();
+                }
+            }
+                    }
 
         private void LateUpdate()
         {
@@ -224,6 +252,49 @@ namespace Penumbra.Dialogue
             lanternaConsertada = true;
             if (goalText != null)
                 goalText.gameObject.SetActive(false);
+        }
+
+        private void IniciarCutscene(){
+
+            if (diretorCutscene == null) return;
+
+            emCutscene = true;
+            promptText.gameObject.SetActive(false);
+
+            // Trava o movimento do jogador
+            suspended.Clear();
+            if (player != null)
+            {
+                var animadorLucy = player.GetComponentInChildren<Animator>();
+                if (animadorLucy != null)
+                    animadorLucy.SetBool("IsRunning", false);
+
+                var rb = player.GetComponent<Rigidbody>();
+                if (rb != null)
+                    rb.linearVelocity = Vector3.zero;
+
+                foreach (var behaviour in player.GetComponentsInChildren<MonoBehaviour>())
+                {
+                    if (behaviour == null || !behaviour.enabled) continue;
+                    string typeName = behaviour.GetType().Name;
+                    if (typeName != "PlayerController" && typeName != "PlayerControllerTeste") continue;
+                    suspended.Add(behaviour);
+                    behaviour.enabled = false;
+                }
+            }
+
+            diretorCutscene.stopped -= AoTerminarCutscene;
+            diretorCutscene.stopped += AoTerminarCutscene;
+            diretorCutscene.Play();
+        }
+
+        private void AoTerminarCutscene(PlayableDirector director)
+        {
+            diretorCutscene.stopped -= AoTerminarCutscene;
+            if (diretorCutscene != null && diretorCutscene.transform.parent != null)
+            diretorCutscene.transform.parent.gameObject.SetActive(false);
+            emCutscene = false;
+            RestoreWorld();
         }
 
         private void RestoreWorld()

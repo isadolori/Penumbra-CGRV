@@ -20,8 +20,10 @@ public class PlayerController : MonoBehaviour
     public LayerMask terrainLayer;
     public Rigidbody rb;
     public SpriteRenderer sr;
+    public bool comLanterna;
     public Animator anim;
-    public RuntimeAnimatorController animatorComLanterna; // <-- NOVO
+    public RuntimeAnimatorController animatorComLanterna; 
+    private RuntimeAnimatorController animatorSemLanterna;
 
     void Start()
     {
@@ -33,6 +35,8 @@ public class PlayerController : MonoBehaviour
         
         rb.freezeRotation = true;
 
+        if (anim != null)
+        animatorSemLanterna = anim.runtimeAnimatorController;
    
         // if (PlayerPrefs.GetInt("TemLanterna", 0) == 1)
         // {
@@ -125,6 +129,18 @@ public class PlayerController : MonoBehaviour
         if (anim != null && animatorComLanterna != null)
         {
             anim.runtimeAnimatorController = animatorComLanterna;
+        }
+    }
+
+    public void RemoverLanterna()
+    {
+        comLanterna = false;
+        PlayerPrefs.SetInt("TemLanterna", 0);
+        PlayerPrefs.Save();
+
+        if (anim != null && animatorSemLanterna != null)
+        {
+            anim.runtimeAnimatorController = animatorSemLanterna;
         }
     }
 

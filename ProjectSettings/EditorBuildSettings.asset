@@ -8,6 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneVilarejo.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 0
+    path: Assets/Scenes/SceneCaverna.unity
+    guid: f8cc9f508530b1a47837413166b39651
+  - enabled: 1
+    path: Assets/Scenes/SceneEstrada.unity
+    guid: 9922127cbd2407d47a0c7a1405356bdd
+  - enabled: 1
+    path: Assets/Scenes/SceneTelaInicial.unity
+    guid: 9df4e66501363974a858e8479ecc6c80
+  - enabled: 0
+    path: Assets/Scenes/SceneEstrada-2.unity
+    guid: babb63d4e8d51694f9b0602b928da666
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

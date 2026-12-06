@@ -5,18 +5,12 @@ using UnityEngine.UI;
 
 public class LampPuzzle : MonoBehaviour
 {
-    [Tooltip("Coloque as peças na ordem exata (Piece1, Piece2, Piece3...)")]
+   
     public RotatablePiece[] pieces;
     public GameObject completedLamp;
     public UnityEvent onPuzzleSolved;
-
-    [Header("Imagem de Fundo Progressiva")]
     public Image lampBackground;
-    [Tooltip("Elemento 0 = lâmpada quebrada. Depois, 1 sprite para cada peça encaixada.")]
     public Sprite[] stageSprites;
-
-    [Header("Configuração de Vitória")]
-    [Tooltip("Tempo em segundos para admirar a lâmpada antes de chamar o evento final.")]
     public float delayAfterSolved = 3.0f;
 
     [HideInInspector] public bool isSolved = false;

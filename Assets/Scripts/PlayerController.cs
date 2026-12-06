@@ -118,6 +118,7 @@ public class PlayerController : MonoBehaviour
             : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
 
         anim.SetBool("IsRunning", isMoving);
+        
     }
 
   

@@ -154,7 +154,18 @@ public class PlayerController : MonoBehaviour
             : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
 
         anim.SetBool("IsRunning", isMoving);
-        
+
+        // Envia a direção para a Blend Tree
+        if (currentMode == GameMode.Platformer)
+        {
+            anim.SetFloat("MoveX", Mathf.Abs(x)); // Usa Abs pois o flipX já vira o sprite
+            anim.SetFloat("MoveZ", 0f);
+        }
+        else if (currentMode == GameMode.TopDown)
+        {
+            anim.SetFloat("MoveX", Mathf.Abs(x));
+            anim.SetFloat("MoveZ", y); // y positivo = costas (+Z), y negativo = frente (-Z)
+        }
     }
 
   

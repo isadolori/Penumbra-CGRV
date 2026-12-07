@@ -5,11 +5,9 @@ using UnityEngine.InputSystem;
 public class LampScene : MonoBehaviour
 {
     [Header("UI")]
-    [Tooltip("Drag the 'Press E to pick up the lamp' text from the Canvas")]
     public GameObject interactionText;
 
     [Header("Quest Event")]
-    [Tooltip("What happens when the player picks up the lamp (e.g., open minigame or start quest)")]
     public UnityEvent onPickUpLamp;
 
     private bool isPlayerNear = false;

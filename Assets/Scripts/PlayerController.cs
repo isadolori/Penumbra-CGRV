@@ -60,6 +60,7 @@ public class PlayerController : MonoBehaviour
         // {
         //     EquiparLanterna();
         // }
+    
     }
 
     void Update()
@@ -90,7 +91,7 @@ public class PlayerController : MonoBehaviour
 
             targetVelocity = moveDir * speed;
             targetVelocity.y = rb.linearVelocity.y; 
-
+            speed = 6f;
             if (kb.spaceKey.wasPressedThisFrame && isGrounded)
             {
                 targetVelocity.y = jumpForce;
@@ -103,7 +104,7 @@ public class PlayerController : MonoBehaviour
                 ? cameraModeController.MovementRotation : Quaternion.identity;
             Quaternion yaw = Quaternion.Euler(0f, view.eulerAngles.y, 0f);
             Vector3 moveDir = yaw * Vector3.ClampMagnitude(new Vector3(x, 0f, y), 1f);
-
+            speed = 4.5f;
             if (isGrounded)
             {
                 moveDir = Vector3.ProjectOnPlane(moveDir, hit.normal).normalized;
@@ -155,16 +156,16 @@ public class PlayerController : MonoBehaviour
 
         anim.SetBool("IsRunning", isMoving);
 
-        // Envia a direção para a Blend Tree
+   
         if (currentMode == GameMode.Platformer)
         {
-            anim.SetFloat("MoveX", Mathf.Abs(x)); // Usa Abs pois o flipX já vira o sprite
+            anim.SetFloat("MoveX", Mathf.Abs(x)); 
             anim.SetFloat("MoveZ", 0f);
         }
         else if (currentMode == GameMode.TopDown)
         {
             anim.SetFloat("MoveX", Mathf.Abs(x));
-            anim.SetFloat("MoveZ", y); // y positivo = costas (+Z), y negativo = frente (-Z)
+            anim.SetFloat("MoveZ", y); 
         }
     }
 

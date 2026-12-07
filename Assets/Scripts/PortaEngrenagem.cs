@@ -22,7 +22,7 @@ public class PortaEngrenagem : MonoBehaviour
     {
         if (portaAberta || !playerPerto) return;
 
-        if (EngrenagemColetavel.temEngrenagem && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (EngrenagemColetavel.temEngrenagem && Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame)
         {
             AbrirPorta();
         }

@@ -1,17 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement; //trocar de cena
+using UnityEngine.SceneManagement;
 
-public class MenuPause : MonoBehaviour
+public class MenuPausa : MonoBehaviour
 {
     [Header("Elementos da Interface")]
     public GameObject painelPause;
     public Slider sliderVolume;
 
     [Header("Configuração de Cenas")]
-    public string nomeCenaTelaInicial = "SceneTelaInicial"; 
-
-    private bool jogoPausado = false;
+    public string nomeCenaTelaInicial = "SceneTelaInicial";
 
     void Start()
     {
@@ -25,29 +23,16 @@ public class MenuPause : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (jogoPausado)
-                RetomarJogo();
-            else
-                PausarJogo();
-        }
-    }
-
     public void PausarJogo()
     {
         painelPause.SetActive(true);
         Time.timeScale = 0f;
-        jogoPausado = true;
     }
 
     public void RetomarJogo()
     {
         painelPause.SetActive(false);
         Time.timeScale = 1f;
-        jogoPausado = false;
     }
 
     public void MudarVolumeMusica(float valor)
@@ -60,7 +45,7 @@ public class MenuPause : MonoBehaviour
 
     public void VoltarParaTelaInicial()
     {
-        Time.timeScale = 1f; //descongela o jogo antes de sair da cena
+        Time.timeScale = 1f;
         SceneManager.LoadScene(nomeCenaTelaInicial);
     }
 }

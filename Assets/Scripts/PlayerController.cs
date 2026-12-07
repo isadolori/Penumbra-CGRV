@@ -19,11 +19,25 @@ public class PlayerController : MonoBehaviour
     [Header("Referências")]
     public LayerMask terrainLayer;
     public Rigidbody rb;
+    public CameraModeController cameraModeController;
     public SpriteRenderer sr;
     public bool comLanterna;
     public Animator anim;
     public RuntimeAnimatorController animatorComLanterna; 
     private RuntimeAnimatorController animatorSemLanterna;
+
+    private Vector3 knockback;
+    private float knockbackUntil;
+    private float knockbackStart;
+
+    public void ApplyKnockback(Vector3 direction, float force, float duration)
+    {
+        direction.y = 0f;
+        if (currentMode == GameMode.Platformer) direction.z = 0f;
+        knockback = direction.normalized * force;
+        knockbackStart = Time.time;
+        knockbackUntil = Time.time + Mathf.Max(0.01f, duration);
+    }
 
     void Start()
     {
@@ -34,6 +48,10 @@ public class PlayerController : MonoBehaviour
             anim = GetComponentInChildren<Animator>();
         
         rb.freezeRotation = true;
+        if (currentMode == GameMode.Platformer)
+            rb.constraints |= RigidbodyConstraints.FreezePositionZ;
+        else
+            rb.constraints &= ~RigidbodyConstraints.FreezePositionZ;
 
         if (anim != null)
         animatorSemLanterna = anim.runtimeAnimatorController;
@@ -81,7 +99,10 @@ public class PlayerController : MonoBehaviour
         else if (currentMode == GameMode.TopDown)
         {
             rb.useGravity = false;
-            Vector3 moveDir = new Vector3(x, 0f, y);
+            Quaternion view = cameraModeController != null
+                ? cameraModeController.MovementRotation : Quaternion.identity;
+            Quaternion yaw = Quaternion.Euler(0f, view.eulerAngles.y, 0f);
+            Vector3 moveDir = yaw * Vector3.ClampMagnitude(new Vector3(x, 0f, y), 1f);
 
             if (isGrounded)
             {
@@ -90,18 +111,33 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                targetVelocity = new Vector3(x * speed, -5f, y * speed);
+                targetVelocity = moveDir * speed + Vector3.down * 5f;
             }
         }
 
+        if (Time.time < knockbackUntil)
+        {
+            float factor = Mathf.InverseLerp(knockbackUntil, knockbackStart, Time.time);
+            Vector3 push = knockback * factor;
+            // Sweep the real Rigidbody shape before adding the impulse.
+            if (push.sqrMagnitude > 0.0001f && rb.SweepTest(push.normalized,
+                out RaycastHit wall, push.magnitude * Time.fixedDeltaTime + 0.05f,
+                QueryTriggerInteraction.Ignore))
+            {
+                push = Vector3.ProjectOnPlane(push, wall.normal);
+                push.y = 0f;
+                }
+            if (currentMode == GameMode.Platformer) push.z = 0f;
+            targetVelocity += push;
+        }
         rb.linearVelocity = targetVelocity;
 
         // Vira o sprite para esquerda/direita
-        if (x < 0)
+        if (sr != null && x < 0)
         {
             sr.flipX = true;
         }
-        else if (x > 0)
+        else if (sr != null && x > 0)
         {
             sr.flipX = false;
         }
@@ -152,13 +188,22 @@ public class PlayerController : MonoBehaviour
 
     public void SetGameMode(GameMode mode)
     {
+        if (currentMode == mode) return;
         currentMode = mode;
-        
+        if (rb == null) rb = GetComponent<Rigidbody>();
+        if (rb == null) return;
+        // Lock the lateral plane at the current depth, never teleport to Z = 0.
         if (mode == GameMode.Platformer)
         {
-            Vector3 alignedPosition = transform.position;
-            alignedPosition.z = 0f;
-            transform.position = alignedPosition;
+            rb.constraints |= RigidbodyConstraints.FreezePositionZ;
+            Vector3 velocity = rb.linearVelocity;
+            velocity.z = 0f;
+            rb.linearVelocity = velocity;
+            knockback.z = 0f;
+        }
+        else
+        {
+            rb.constraints &= ~RigidbodyConstraints.FreezePositionZ;
         }
     }
 }

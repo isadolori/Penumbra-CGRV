@@ -1,30 +1,31 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
     public static event Action OnPlayerDemaged;
     public static event Action OnPlayerDeath;
-
     public float health, maxHealth;
+    [Min(0f)] public float invulnerabilityTime = 1f;
+    private float nextDamageTime;
+    public bool IsDead => health <= 0f;
 
-    private void Start()
-    {
-        health = maxHealth;
-    }
+    private void Awake() { health = maxHealth; }
 
-    public void TakeDemage(float amount)
+    // Preserve the original API for other scripts.
+    public void TakeDemage(float amount) { TryTakeDamage(amount); }
+
+    public bool TryTakeDamage(float amount)
     {
-        health -= amount;
+        if (IsDead || amount <= 0f || Time.time < nextDamageTime) return false;
+        nextDamageTime = Time.time + invulnerabilityTime;
+        health = Mathf.Max(0f, health - amount);
         OnPlayerDemaged?.Invoke();
-
-        if (health <= 0)
+        if (IsDead)
         {
-            health = 0;
             Debug.Log("Player morreu");
             OnPlayerDeath?.Invoke();
         }
+        return true;
     }
 }

@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneEstrada-2.unity
     guid: babb63d4e8d51694f9b0602b928da666
+  - enabled: 1
+    path: Assets/Scenes/ScenePostoVigilancia.unity
+    guid: b4d461b871b8fe34baa7ca8c124f896a
+  - enabled: 1
+    path: Assets/Scenes/SceneAbrigoMara.unity
+    guid: c9f6060572b4ecc4386ee248a5943a1c
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

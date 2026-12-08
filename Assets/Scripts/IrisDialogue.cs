@@ -37,8 +37,8 @@ namespace Penumbra.Dialogue
             {
                 "Íris? A Mara disse que você conhece os caminhos dos Sentinelas.",
                 "Conheço. E também sei por onde sair daqui sem passar pelos guardas.",
-                "Como a gente abre sua cela?",
-                "A trava fica do lado de fora. Tentem alcançá-la enquanto eles se afastam.",
+                "Por onde a gente sai?",
+                "Deixei umas pedrinhas marcando o caminho. Vem, eu mostro.",
             },
             new[]
             {

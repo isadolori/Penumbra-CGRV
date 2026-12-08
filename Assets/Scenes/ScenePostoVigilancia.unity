@@ -11998,7 +11998,19 @@ MonoBehaviour:
   molduraDialogo: {fileID: 4567298598502439368, guid: 573472bdaa103844d9138a7cf23d7646, type: 3}
   aoConcluir:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 752761741}
+        m_TargetAssemblyTypeName: RotaDaIris, Assembly-CSharp
+        m_MethodName: MostrarMapa
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!212 &892723571
 SpriteRenderer:
   serializedVersion: 3
@@ -13419,6 +13431,18 @@ PrefabInstance:
     - target: {fileID: 7503253803241410049, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: usarTeclaR
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: duracao
+      value: 1.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354454812239313084, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: reiniciarCenaAoMorrer
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16681,6 +16705,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 283410170173295028, guid: 99ba478166977783b5faa84c6267d7e2, type: 3}
   m_PrefabInstance: {fileID: 2145075035}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &752761740
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 710001, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_Name
+      value: RotaDaIris
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 127.46762
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.16084
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 139.24886
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 710002, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+--- !u!114 &752761741 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 710003, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+  m_PrefabInstance: {fileID: 752761740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93cf2d90be745bcea68d9d9a2853d0fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotaDaIris
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -16708,3 +16800,4 @@ SceneRoots:
   - {fileID: 1273546414}
   - {fileID: 1538294342}
   - {fileID: 240023074}
+  - {fileID: 752761740}

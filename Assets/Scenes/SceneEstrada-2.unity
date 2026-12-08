@@ -23644,6 +23644,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortaEngrenagem
   textoUsarEngrenagem: {fileID: 2094659690}
   textoSemEngrenagem: {fileID: 85523730}
+  cenaAoAbrir: SceneAbrigoMara
   aoAbrirPorta:
     m_PersistentCalls:
       m_Calls:
@@ -31104,6 +31105,18 @@ PrefabInstance:
     - target: {fileID: 7503253803241410049, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: usarTeclaR
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: duracao
+      value: 1.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354454812239313084, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: reiniciarCenaAoMorrer
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

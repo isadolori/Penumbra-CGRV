@@ -24,6 +24,8 @@ namespace Penumbra.Dialogue
         [SerializeField] private Sprite[] quadrosDescansando;
         [SerializeField, Min(0.05f)] private float tempoPorQuadroDescanso = 0.45f;
         [SerializeField] private UnityEvent aoConcluir = new UnityEvent();
+        [SerializeField] private UnityEvent aoConcluirArquivo = new UnityEvent();
+        private const int EtapaArquivo = 6;
         [SerializeField] private Transform pontoDescanso;
         private const int EtapaAbrigo = 2;
 
@@ -31,10 +33,11 @@ namespace Penumbra.Dialogue
         {
             new[] { "Mara", "Lucy", "Mara", "Lia", "Mara" },
             new[] { "Lucy", "Mara", "Mara" },
-            new[] { "Lucy", "Mara", "Lucy", "Mara", "Lia", "Lucy", "Mara" },
+            new[] { "Lucy", "Mara", "Lucy", "Mara", "Lia", "Lucy", "Mara", "Mara" },
             new[] { "Mara", "Lucy", "Mara" },
             new[] { "Íris", "Mara", "Nora", "Lia" },
             new[] { "Mara", "Lucy", "Mara", "Lucy", "Mara" },
+            new[] { "Mara", "Lucy", "Mara", "Lucy" },
         };
 
         private static readonly string[][] Lines =
@@ -61,6 +64,7 @@ namespace Penumbra.Dialogue
                 "Posso. Mas dessa vez vou precisar de ajuda também.",
                 "Toma, Mara. Enchi seu copo.",
                 "Pode descansar. Eu fico de olho na entrada.",
+                "Antes que eu durma... procurem a Íris no posto de vigilância. Ela conhece as rotas dos Sentinelas.",
                 "Só por um instante... obrigada.",
             },
             new[]
@@ -83,6 +87,13 @@ namespace Penumbra.Dialogue
                 "Abriram. A Íris está guiando as pessoas para fora.",
                 "A Lia ficou no corredor.",
                 "Vem cá. Você não precisa passar por isso sozinha.",
+            },
+            new[]
+            {
+                "Lucy! Vocês conseguiram sair do posto?",
+                "Sim. A Íris marcou o caminho com pedrinhas. Foi assim que a gente voltou.",
+                "Ainda bem. Procura a Nora no arquivo antigo. Se alguém sabe onde estão os desenhos da torre, é ela.",
+                "Tá. A gente vai direto pra lá.",
             },
         };
 
@@ -290,8 +301,14 @@ namespace Penumbra.Dialogue
             if (reachedEnd)
             {
                 completed = true;
-                if (etapa == EtapaAbrigo) Descansar();
-                aoConcluir.Invoke();
+
+                if (etapa == EtapaAbrigo)
+                    Descansar();
+
+                if (etapa == EtapaArquivo)
+                    aoConcluirArquivo.Invoke();
+                else
+                    aoConcluir.Invoke();
             }
         }
 
@@ -311,10 +328,14 @@ namespace Penumbra.Dialogue
 
         private IEnumerator MostrarAvisoDaMara()
         {
-            if (avisoSeguindo == null) yield break;
-            avisoSeguindo.gameObject.SetActive(true);
+            if (avisoSeguindo != null)
+                avisoSeguindo.gameObject.SetActive(true);
             yield return new WaitForSecondsRealtime(6f);
-            avisoSeguindo.gameObject.SetActive(false);
+            if (avisoSeguindo != null)
+                avisoSeguindo.gameObject.SetActive(false);
+
+            if (gameObject.scene.name == "SceneAbrigoMara")
+                RotaDaIris.CarregarComFade("ScenePostoVigilancia", this);
         }
 
         private void RestoreWorld()

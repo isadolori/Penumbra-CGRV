@@ -6,23 +6,35 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/SceneTelaInicial.unity
+    guid: 9df4e66501363974a858e8479ecc6c80
+  - enabled: 1
     path: Assets/Scenes/SceneVilarejo.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
-    path: Assets/Scenes/SceneCaverna.unity
-    guid: f8cc9f508530b1a47837413166b39651
   - enabled: 1
     path: Assets/Scenes/SceneEstrada.unity
     guid: 9922127cbd2407d47a0c7a1405356bdd
   - enabled: 1
-    path: Assets/Scenes/SceneTelaInicial.unity
-    guid: 9df4e66501363974a858e8479ecc6c80
-  - enabled: 1
     path: Assets/Scenes/SceneEstrada-2.unity
     guid: babb63d4e8d51694f9b0602b928da666
   - enabled: 1
+    path: Assets/Scenes/SceneAbrigoMara.unity
+    guid: c9f6060572b4ecc4386ee248a5943a1c
+  - enabled: 1
+    path: Assets/Scenes/ScenePostoVigilancia.unity
+    guid: b4d461b871b8fe34baa7ca8c124f896a
+  - enabled: 1
+    path: Assets/Scenes/SceneSalaDeArquivos.unity
+    guid: 7574352ebc21eea4e88e44b24df5c4a2
+  - enabled: 1
+    path: Assets/Scenes/ScenePatioDaTorre.unity
+    guid: 8c95fd41b9e8d4c4785022a90ad4ea00
+  - enabled: 1
     path: Assets/Scenes/SceneTorreNucleo.unity
     guid: 011be6888a389c04a9da0dfb17173c91
+  - enabled: 0
+    path: Assets/Scenes/SceneCaverna.unity
+    guid: f8cc9f508530b1a47837413166b39651
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

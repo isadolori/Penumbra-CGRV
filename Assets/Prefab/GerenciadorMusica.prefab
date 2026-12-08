@@ -143,9 +143,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GerenciadorMusica
   listaDeMusicas:
-  - nomeDaCena: SceneTela
+  - nomeDaCena: SceneTelaInicial
     musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
   - nomeDaCena: SceneVilarejo
     musica: {fileID: 8300000, guid: 9ebb2527491d72a419d835e68b08688e, type: 3}
   - nomeDaCena: SceneEstrada
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneEstrada-2
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneAbrigoMara
+    musica: {fileID: 8300000, guid: 9ebb2527491d72a419d835e68b08688e, type: 3}
+  - nomeDaCena: ScenePostoVigilancia
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneSalaDeArquivos
+    musica: {fileID: 8300000, guid: 9ebb2527491d72a419d835e68b08688e, type: 3}
+  - nomeDaCena: ScenePatioDaTorre
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneTorreNucleo
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneFinal
+    musica: {fileID: 8300000, guid: 9ebb2527491d72a419d835e68b08688e, type: 3}
+  - nomeDaCena: SceneCasaGenerica
+    musica: {fileID: 8300000, guid: 9ebb2527491d72a419d835e68b08688e, type: 3}
+  - nomeDaCena: SceneCaverna
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneCelas
+    musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}
+  - nomeDaCena: SceneTravessiaEstacao
     musica: {fileID: 8300000, guid: d6f955f3f26c3b948ab7b7279ff796d9, type: 3}

@@ -2348,10 +2348,22 @@ MonoBehaviour:
   fenda: {fileID: 2800000, guid: c69f6a70ae53c034ab3ecf8dd88626d6, type: 3}
   implosao: {fileID: 2800000, guid: 92528246c022ba642934588c1183e3ce, type: 3}
   rajada: {fileID: 2800000, guid: 4f0b78dd4f957904fb97fd15bad78078, type: 3}
-  cenaFinal: SceneFinal
+  cenaFinal: 
   aoConcluir:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 700000002}
+        m_TargetAssemblyTypeName: CenasFinalTorre, Assembly-CSharp
+        m_MethodName: ExibirFinalDaTorre
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &904671325
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7239,6 +7251,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2310423475798795021, guid: daf2d72bb11e11fc32d7a8b3ddd883a9, type: 3}
   m_PrefabInstance: {fileID: 2109428619}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1274477915
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 100, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_Name
+      value: CombateFinalTorre
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 53.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 57.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 114002, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: explosaoDaSala
+      value: 
+      objectReference: {fileID: 964390605}
+    - target: {fileID: 114002, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+--- !u!114 &700000002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114001, guid: e87f02cf00d054949e7e0faa01a947ce, type: 3}
+  m_PrefabInstance: {fileID: 1274477915}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2489fa45249357f98a5d055dff979b31, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CenasFinalTorre
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -7251,3 +7339,4 @@ SceneRoots:
   - {fileID: 1829869521}
   - {fileID: 465407524}
   - {fileID: 885163079}
+  - {fileID: 1274477915}

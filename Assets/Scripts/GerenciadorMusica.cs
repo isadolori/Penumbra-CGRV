@@ -40,7 +40,14 @@ public class GerenciadorMusica : MonoBehaviour
 
     void OnEnable()
     {
-        SceneManager.sceneLoaded += AoCarregarCena;
+        if (instancia == this)
+            SceneManager.sceneLoaded += AoCarregarCena;
+    }
+
+    void Start()
+    {
+        if (instancia == this)
+            AoCarregarCena(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
 
     void OnDisable()
@@ -50,21 +57,24 @@ public class GerenciadorMusica : MonoBehaviour
 
     void AoCarregarCena(Scene cena, LoadSceneMode modo)
     {
-        if (audioSource == null) return;
+        if (audioSource == null || modo == LoadSceneMode.Additive || listaDeMusicas == null)
+            return;
 
+        AudioClip musica = audioSource.clip;
         foreach (var item in listaDeMusicas)
         {
-            if (item.nomeDaCena == cena.name)
-            {
-                if (audioSource.clip == item.musica && audioSource.isPlaying)
-                    return;
-
-                audioSource.clip = item.musica;
-                if (item.musica != null)
-                    audioSource.Play();
-                return;
-            }
+            if (item.musica == null) continue;
+            if (musica == null) musica = item.musica;
+            if (item.nomeDaCena != cena.name) continue;
+            musica = item.musica;
+            break;
         }
+
+        if (musica == null || (audioSource.clip == musica && audioSource.isPlaying))
+            return;
+
+        audioSource.clip = musica;
+        audioSource.Play();
     }
 
     // alterar volume no menu

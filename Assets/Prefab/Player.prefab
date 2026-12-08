@@ -387,18 +387,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b822f3cab9eac8d489e17a9c6e01aeea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LancarFeitico
-  visual: {fileID: 0}
-  mao: {fileID: 0}
-  poses: []
-  efeito: []
+  visual: {fileID: 7148718482662268680}
+  mao: {fileID: 7199987806317847642}
+  poses:
+  - {fileID: -4201217731818207904, guid: d3b7c1d1214c18d4fa777c2d2514260f, type: 3}
+  - {fileID: 1658693907, guid: d3b7c1d1214c18d4fa777c2d2514260f, type: 3}
+  efeito:
+  - {fileID: 7773031391787181946, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1963681950, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1919382176, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: -671946888, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 308752754, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1531719256, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1418934195, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: -264792415, guid: d8354da3b0f625446a71a395da107557, type: 3}
   usarTeclaR: 0
-  controle: {fileID: 0}
+  controle: {fileID: 3367355718809941316}
   velocidade: 7
   tamanhoDoEfeito: 2
   duracao: 0.8
   tempoPorQuadro: 0.07
   repetirEfeito: 1
-  explosao: []
+  explosao:
+  - {fileID: 7773031391787181946, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1366896343, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -757973755, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -1619105251, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 471109541, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1134261223, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 900203554, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1585712808, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1083276187, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -65350300, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -741559921, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -1598032466, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 356482648, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 193367029, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1439384208, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 853370506, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1673432888, guid: 14a99533183b814459052b5f6f414c33, type: 3}
   tempoPorQuadroImpacto: 0.07
   dano: 1
   raioAcerto: 0.22

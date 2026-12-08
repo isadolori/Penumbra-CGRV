@@ -176,3 +176,5 @@ Assets/Terrain/*.asset  lfs
 
 
 Assets/Scenes/SceneEstrada-2/NavMesh-NavMesh.asset binary -eol
+
+Assets/Scenes/ScenePostoVigilancia/NavMesh-NavMesh.asset binary -eol

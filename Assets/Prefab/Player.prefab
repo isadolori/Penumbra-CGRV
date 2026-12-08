@@ -239,8 +239,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3ad65ae3785a8642b51b5982d7f23eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  health: 10
-  maxHealth: 10
+  health: 6
+  maxHealth: 6
   reiniciarCenaAoMorrer: 0
   invulnerabilityTime: 1
 --- !u!1 &8360152820662878371

@@ -7,12 +7,12 @@ public class VidaInimigo : MonoBehaviour
     int vida;
     public bool Morto => vida <= 0;
 
-    void Awake()
+    protected virtual void Awake()
     {
         vida = Mathf.Max(1, vidaMaxima);
     }
 
-    public void ReceberDano(int dano)
+    public virtual void ReceberDano(int dano)
     {
         if (Morto || dano <= 0) return;
         vida = Mathf.Max(0, vida - dano);

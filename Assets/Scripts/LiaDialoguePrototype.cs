@@ -83,8 +83,16 @@ namespace Penumbra.Dialogue
         private void Start()
         {
             BuildInterface();
+            ProcurarPlayer();
+        }
+
+        private void ProcurarPlayer()
+        {
+            if (player != null && player.gameObject.scene.IsValid()) return;
+            var pc = FindFirstObjectByType<PlayerController>();
+            player = pc != null ? pc.transform : null;
             if (player == null)
-                Debug.LogWarning("Lia: arraste o objeto Player para o campo Player no Inspector.", this);
+                Debug.LogWarning("Lia: nenhum Player encontrado na cena.", this);
         }
 
         private void Update()
@@ -105,6 +113,7 @@ namespace Penumbra.Dialogue
                 }
                 return;
             }
+            if (player == null) ProcurarPlayer();
             bool nearby = false;
             if (player != null)
             {

@@ -1004,6 +1004,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9006570097397190558, guid: 046ed272bf8657a48aa887b77f2b51b1, type: 3}
+      propertyPath: listaDeMusicas.Array.data[0].nomeDaCena
+      value: SceneTelaInicial
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1280,7 +1284,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2965671542145756986, guid: caabe91f49bbb6e44a8565ebe0dd5e9d, type: 3}
+  m_Sprite: {fileID: -4284566959965931622, guid: b24db2abd19705341bc7ef3e40138e38, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

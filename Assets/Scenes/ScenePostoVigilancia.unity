@@ -10989,6 +10989,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 9115502278661744779, guid: 8e9267ea7ab854749ad9c771214890c1, type: 3}
+      propertyPath: playerHealth
+      value: 
+      objectReference: {fileID: 1283063898}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12445,6 +12449,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7503253803241410049, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
   m_PrefabInstance: {fileID: 1283063896}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1283063898 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6354454812239313084, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+  m_PrefabInstance: {fileID: 1283063896}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3ad65ae3785a8642b51b5982d7f23eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1001 &1294170724
 PrefabInstance:
   m_ObjectHideFlags: 0

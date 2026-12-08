@@ -17,7 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneTelaInicial.unity
     guid: 9df4e66501363974a858e8479ecc6c80
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/SceneEstrada-2.unity
     guid: babb63d4e8d51694f9b0602b928da666
   m_configObjects:

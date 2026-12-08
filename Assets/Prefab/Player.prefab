@@ -210,15 +210,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 508d0018f5c65ec458b8daf143cc3d13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  currentMode: 1
-  speed: 6
-  grountDist: 0.8
+  currentMode: 0
+  speedPlataforma: 6
+  speedTopDown: 4.5
+  maxSlopeAngle: 50
+  stickToGround: 2
   jumpForce: 4
   groundCheckDistance: 0.2
   terrainLayer:
     serializedVersion: 2
     m_Bits: 64
   rb: {fileID: 2369630488260420036}
+  col: {fileID: 0}
   cameraModeController: {fileID: 0}
   sr: {fileID: 7148718482662268680}
   comLanterna: 0
@@ -238,6 +241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 10
   maxHealth: 10
+  reiniciarCenaAoMorrer: 0
   invulnerabilityTime: 1
 --- !u!1 &8360152820662878371
 GameObject:

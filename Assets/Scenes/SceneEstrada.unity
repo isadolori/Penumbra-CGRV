@@ -20,13 +20,13 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientSkyColor: {r: 0.41881454, g: 0.4339623, b: 0.3582236, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.2743414, g: 0.31684712, b: 0.4245283, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -3453,6 +3453,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Penumbra.Dialogue.LiaDialoguePrototype
   player: {fileID: 309790405}
   bolinhas: {fileID: 1490042394}
+  cenaDepoisDaLia: SceneEstrada-2
   interactionDistance: 2
   visual: {fileID: 975557253}
   faceCamera: 0
@@ -4082,6 +4083,10 @@ MonoBehaviour:
   duracao: 0.8
   tempoPorQuadro: 0.07
   repetirEfeito: 1
+  explosao: []
+  tempoPorQuadroImpacto: 0.07
+  dano: 1
+  raioAcerto: 0.22
 --- !u!1 &1233404574
 GameObject:
   m_ObjectHideFlags: 0

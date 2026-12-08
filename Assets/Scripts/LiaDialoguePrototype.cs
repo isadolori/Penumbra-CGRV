@@ -52,7 +52,7 @@ namespace Penumbra.Dialogue
             "Você consegue me mostrar?",
             "Consigo. Mas não quero voltar sozinha.",
             "Eu também não.",
-            "Antes de ir, preciso achar uma peça da lanterna. Perdi perto de uma passagem vigiada.",
+            "Antes de ir, preciso achar minha lanterna quebrada. Perdi perto da passagem.",
             "Então a gente procura juntas."
         };
 

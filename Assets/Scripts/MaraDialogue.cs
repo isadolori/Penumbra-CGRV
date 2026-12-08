@@ -24,13 +24,14 @@ namespace Penumbra.Dialogue
         [SerializeField] private Sprite[] quadrosDescansando;
         [SerializeField, Min(0.05f)] private float tempoPorQuadroDescanso = 0.45f;
         [SerializeField] private UnityEvent aoConcluir = new UnityEvent();
+        [SerializeField] private Transform pontoDescanso;
         private const int EtapaAbrigo = 2;
 
         private static readonly string[][] Speakers =
         {
             new[] { "Mara", "Lucy", "Mara", "Lia", "Mara" },
             new[] { "Lucy", "Mara", "Mara" },
-            new[] { "Mara", "Lucy", "Mara", "Lucy", "Mara", "Lucy", "Mara" },
+            new[] { "Lucy", "Mara", "Lucy", "Mara", "Lia", "Lucy", "Mara" },
             new[] { "Mara", "Lucy", "Mara" },
             new[] { "Íris", "Mara", "Nora", "Lia" },
             new[] { "Mara", "Lucy", "Mara", "Lucy", "Mara" },
@@ -54,12 +55,12 @@ namespace Penumbra.Dialogue
             },
             new[]
             {
-                "Aqui dentro vocês podem respirar um pouco.",
-                "Você cuida de todo mundo sozinha?",
-                "Faço o que consigo. Desde a revolta, muita gente chega sem saber para onde ir.",
-                "Toma, Mara. Trouxe um copo de água pra você.",
-                "Obrigada. Sei de alguém que pode ajudar vocês. A Íris. Ouvi dizer que ela está presa no posto de vigilância.",
-                "A gente vai procurar a Íris. Bebe sua água e descansa um pouco.",
+                "Oi… você é a Mara? A Lia me contou do abrigo.",
+                "Sou eu. Entrem. Aqui dentro dá pra respirar um pouco.",
+                "Você pode ajudar a gente a encontrar quem os Sentinelas levaram?",
+                "Posso. Mas dessa vez vou precisar de ajuda também.",
+                "Toma, Mara. Enchi seu copo.",
+                "Pode descansar. Eu fico de olho na entrada.",
                 "Só por um instante... obrigada.",
             },
             new[]
@@ -102,6 +103,7 @@ namespace Penumbra.Dialogue
         private Text lineText;
         private Text hintText;
         private Text promptText;
+        private Text avisoSeguindo;
         private Coroutine typing;
         private readonly List<Behaviour> suspended = new List<Behaviour>();
 
@@ -176,6 +178,7 @@ namespace Penumbra.Dialogue
                 {
                     esperandoLucySair = false;
                     BolinhasBrilhantes.Desbloquear(BolinhasBrilhantes.Companheira.Mara);
+                    StartCoroutine(MostrarAvisoDaMara());
                 }
             }
             bool podeConversar = interacaoPorProximidade && liberada && !completed && nearby;
@@ -299,9 +302,19 @@ namespace Penumbra.Dialogue
                 quadrosDescansando.Length == 0 || quadrosDescansando[0] == null) return;
             Animator animador = GetComponentInChildren<Animator>();
             if (animador != null) animador.enabled = false;
+            if (pontoDescanso != null)
+                visual.transform.position = pontoDescanso.position;
             visual.sprite = quadrosDescansando[0];
             animandoDescanso = true;
             inicioDescanso = Time.time;
+        }
+
+        private IEnumerator MostrarAvisoDaMara()
+        {
+            if (avisoSeguindo == null) yield break;
+            avisoSeguindo.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(6f);
+            avisoSeguindo.gameObject.SetActive(false);
         }
 
         private void RestoreWorld()
@@ -364,6 +377,10 @@ namespace Penumbra.Dialogue
             hintText.color = new Color(.82f, .77f, .74f);
             promptText = MakeText("Interagir", root.transform, 28, TextAnchor.MiddleCenter,
                 new Vector2(.15f, .31f), new Vector2(.85f, .37f));
+            avisoSeguindo = MakeText("AvisoMara", root.transform, 26, TextAnchor.UpperLeft,
+                new Vector2(.035f, .85f), new Vector2(.8f, .95f));
+            avisoSeguindo.text = "Mara está te seguindo.";
+            avisoSeguindo.gameObject.SetActive(false);
             panel.SetActive(false);
             promptText.gameObject.SetActive(false);
         }

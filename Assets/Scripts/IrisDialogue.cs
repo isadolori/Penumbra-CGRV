@@ -243,6 +243,8 @@ namespace Penumbra.Dialogue
             if (reachedEnd)
             {
                 completed = true;
+                if (etapa == 1)
+                    BolinhasBrilhantes.Desbloquear(BolinhasBrilhantes.Companheira.Iris);
                 aoConcluir.Invoke();
             }
         }

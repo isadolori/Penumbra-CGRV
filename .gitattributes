@@ -174,3 +174,5 @@ Assets/Terrain/*.asset  lfs
 
 *.wlt linguist-documentation
 
+
+Assets/Scenes/SceneEstrada-2/NavMesh-NavMesh.asset binary -eol

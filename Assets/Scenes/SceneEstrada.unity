@@ -3449,6 +3449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Penumbra.Dialogue.LiaDialoguePrototype
   player: {fileID: 309790405}
+  bolinhas: {fileID: 1490042394}
   interactionDistance: 2
   visual: {fileID: 975557253}
   faceCamera: 0
@@ -4715,6 +4716,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1451419694}
   m_CullTransparentMesh: 1
+--- !u!1001 &1490042393
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 920000025, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_Name
+      value: BolinhasBrilhantes
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 291.62735
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.76905
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000026, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000027, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: lucy
+      value: 
+      objectReference: {fileID: 309790405}
+    - target: {fileID: 920000027, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+      propertyPath: visualLucy
+      value: 
+      objectReference: {fileID: 1232930378}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+--- !u!114 &1490042394 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 920000027, guid: a0ddbb57af565d59bf692f75dd9abebc, type: 3}
+  m_PrefabInstance: {fileID: 1490042393}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 953a8d366f5a06148b1aaeaa9df278fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BolinhasBrilhantes
 --- !u!1 &1500731908
 GameObject:
   m_ObjectHideFlags: 0
@@ -7001,3 +7078,4 @@ SceneRoots:
   - {fileID: 722211946}
   - {fileID: 1138836959}
   - {fileID: 241226783}
+  - {fileID: 1490042393}

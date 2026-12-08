@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1945120522639368716
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8535371661822030845}
+  m_Layer: 0
+  m_Name: MaoFeitico
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8535371661822030845
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1945120522639368716}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3501207087998217054}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2669771275389088246
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,6 +344,8 @@ GameObject:
   - component: {fileID: 3159144396638894952}
   - component: {fileID: 7033302467989107754}
   - component: {fileID: 3843486140296346494}
+  - component: {fileID: 9047589764969604410}
+  - component: {fileID: 3394399560529600968}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -337,6 +370,7 @@ Transform:
   - {fileID: 3786583381668804244}
   - {fileID: 4301421382461314689}
   - {fileID: 5089964183223668548}
+  - {fileID: 8535371661822030845}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!195 &4817750786900349308
@@ -400,6 +434,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52c466cba9c799c4195959a5360eaa0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InimigoNavMesh
+  distanciaAtaque: 4
+  intervaloDisparo: 1.5
+  somenteAtirar: 0
   waypoints: []
   tipoCaminho: 0
   player: {fileID: 0}
@@ -432,3 +469,64 @@ MonoBehaviour:
   coneMesh: {fileID: 4084214527841619645}
   segments: 64
   floorOffset: 0.05
+--- !u!114 &9047589764969604410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7759292572122894614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d4b7bb204d5f6286a99795206b2723, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VidaInimigo
+  vidaMaxima: 3
+--- !u!114 &3394399560529600968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7759292572122894614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b822f3cab9eac8d489e17a9c6e01aeea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LancarFeitico
+  visual: {fileID: 7601154682805019807}
+  mao: {fileID: 8535371661822030845}
+  poses:
+  - {fileID: 4284018440095976607, guid: 042bd8bef7460564f967e1204ab87834, type: 3}
+  - {fileID: -1225611288, guid: 042bd8bef7460564f967e1204ab87834, type: 3}
+  efeito:
+  - {fileID: 7773031391787181946, guid: f7509c884d3f51245a2ea4db924bbba1, type: 3}
+  - {fileID: 1106049391, guid: f7509c884d3f51245a2ea4db924bbba1, type: 3}
+  - {fileID: 124949183, guid: f7509c884d3f51245a2ea4db924bbba1, type: 3}
+  - {fileID: 1108871931, guid: f7509c884d3f51245a2ea4db924bbba1, type: 3}
+  - {fileID: 1725403231, guid: f7509c884d3f51245a2ea4db924bbba1, type: 3}
+  - {fileID: 1232732335, guid: f7509c884d3f51245a2ea4db924bbba1, type: 3}
+  usarTeclaR: 0
+  controle: {fileID: 0}
+  velocidade: 7
+  tamanhoDoEfeito: 2
+  duracao: 0.8
+  tempoPorQuadro: 0.07
+  repetirEfeito: 1
+  explosao:
+  - {fileID: 7773031391787181946, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: 146595432, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: 1510892, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -1229273061, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -719816230, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -2014191999, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -247140522, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: 1151847599, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -192553514, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -1788920634, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: 207986438, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -211986255, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  - {fileID: -1785963077, guid: 92035345e9a4bd84a8d936497be0a723, type: 3}
+  tempoPorQuadroImpacto: 0.07
+  dano: 1
+  raioAcerto: 0.22

@@ -16,18 +16,19 @@ public class ConeVision : MonoBehaviour
     private int[] triangles;
     private Vector3 EyePosition => eyes ? eyes.position : transform.position + Vector3.up * 0.8f;
 
-    public bool CanSee(PlayerHealth player)
+    public bool CanSee(PlayerHealth player, bool ignorarAngulo = false)
     {
         if (!player || player.IsDead) return false;
-        Collider target = player.GetComponentInChildren<Collider>();
+        Collider target = player.ColisorAlvo;
         if (!target) return false;
         if ((playerMask.value & (1 << target.gameObject.layer)) == 0) return false;
         Vector3 delta = target.bounds.center - EyePosition;
         Vector3 flat = Vector3.ProjectOnPlane(delta, Vector3.up);
         if (Mathf.Abs(delta.y) > verticalTolerance || flat.sqrMagnitude > radius * radius) return false;
-        if (flat.sqrMagnitude > 0.00001f && Vector3.Angle(transform.forward, flat) > angle * 0.5f) return false;
+        if (!ignorarAngulo && flat.sqrMagnitude > 0.00001f && Vector3.Angle(transform.forward, flat) > angle * 0.5f) return false;
         return !Physics.Linecast(EyePosition, target.bounds.center, obstacleMask, QueryTriggerInteraction.Ignore);
     }
+
     void Start()
     {
         if (!coneMesh) return;
@@ -44,6 +45,7 @@ public class ConeVision : MonoBehaviour
             triangles[i * 3 + 2] = i + 2;
         }
     }
+
     void LateUpdate()
     {
         if (!mesh || !coneMesh) return;
@@ -67,5 +69,6 @@ public class ConeVision : MonoBehaviour
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
     }
+
     void OnDestroy() { if (mesh) Destroy(mesh); }
 }

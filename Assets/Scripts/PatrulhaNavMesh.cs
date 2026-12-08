@@ -6,6 +6,11 @@ public class InimigoNavMesh : MonoBehaviour
 {
     private NavMeshAgent agente;
     private ConeVision vision;
+    private LancarFeitico feitico;
+    [Min(0.1f)] public float distanciaAtaque = 4f;
+    [Min(0.1f)] public float intervaloDisparo = 1.5f;
+    public bool somenteAtirar;
+    private float proximoDisparo;
     public Transform[] waypoints;
     private int waypointAtual;
     private int step = 1;
@@ -27,16 +32,30 @@ public class InimigoNavMesh : MonoBehaviour
     {
         agente = GetComponent<NavMeshAgent>();
         vision = GetComponent<ConeVision>();
+        feitico = GetComponentInChildren<LancarFeitico>();
+        proximoDisparo = Time.time + 0.6f;
         patrolStoppingDistance = agente.stoppingDistance;
         agente.updateRotation = false;
     }
+
     void Start()
     {
         if (!player) player = FindFirstObjectByType<PlayerHealth>();
     }
+
     void Update()
     {
-        if (!agente.isOnNavMesh) return;
+        if (Time.timeScale <= 0f) return;
+        if (somenteAtirar)
+        {
+            if (vision.CanSee(player, true)) TentarDisparar(true);
+            return;
+        }
+        if (!agente.isOnNavMesh)
+        {
+            if (vision.CanSee(player)) TentarDisparar(false);
+            return;
+        }
         if (CurrentState == State.Recovery)
         {
             if (Time.time < recoveryUntil) return;
@@ -49,6 +68,13 @@ public class InimigoNavMesh : MonoBehaviour
         {
             CurrentState = State.Chase;
             waypointIssued = false;
+            if (feitico != null && feitico.Configurado && player != null &&
+                (player.transform.position - transform.position).sqrMagnitude <= distanciaAtaque * distanciaAtaque)
+            {
+                agente.isStopped = true;
+                TentarDisparar(false);
+                return;
+            }
             agente.isStopped = false;
             agente.speed = chaseSpeed;
             agente.stoppingDistance = chaseStoppingDistance;
@@ -66,6 +92,7 @@ public class InimigoNavMesh : MonoBehaviour
         if (direction.sqrMagnitude > 0.001f)
             transform.rotation = Quaternion.LookRotation(direction);
     }
+
     public void Patrulha()
     {
         if (!agente.isOnNavMesh) return;
@@ -90,10 +117,25 @@ public class InimigoNavMesh : MonoBehaviour
         }
         if (waypoints[waypointAtual]) waypointIssued = agente.SetDestination(waypoints[waypointAtual].position);
     }
+
+    private void TentarDisparar(bool girarCorpo)
+    {
+        if (feitico == null || player == null || Time.time < proximoDisparo) return;
+        Vector3 direcao = player.transform.position - transform.position;
+        if (direcao.sqrMagnitude > distanciaAtaque * distanciaAtaque) return;
+        direcao.y = 0f;
+        if (girarCorpo && direcao.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.LookRotation(direcao);
+        if (feitico.LancarContra(player))
+            proximoDisparo = Time.time + intervaloDisparo;
+    }
+
     public bool CanAttack(PlayerHealth target)
     {
-        return target == player && CurrentState == State.Chase && vision.CanSee(target);
+        return (feitico == null || !feitico.Configurado) &&
+            target == player && CurrentState == State.Chase && vision.CanSee(target);
     }
+
     public void OnAttackHit()
     {
         CurrentState = State.Recovery;

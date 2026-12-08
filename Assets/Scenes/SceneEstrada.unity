@@ -1111,14 +1111,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   currentMode: 0
-  speed: 5
-  grountDist: 0.8
+  speedPlataforma: 6
+  speedTopDown: 5
+  maxSlopeAngle: 50
+  stickToGround: 2
   jumpForce: 4
   groundCheckDistance: 0.2
   terrainLayer:
     serializedVersion: 2
     m_Bits: 64
   rb: {fileID: 309790403}
+  col: {fileID: 0}
   cameraModeController: {fileID: 0}
   sr: {fileID: 1232930378}
   comLanterna: 0

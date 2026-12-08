@@ -26,7 +26,15 @@ public class RotaDaIris : MonoBehaviour
 
     private IEnumerator Start()
     {
-        if (gameObject.scene.name != CenaAbrigo || !chegandoAoAbrigo)
+        string cenaAtual = gameObject.scene.name;
+
+        if (cenaAtual == "ScenePatioDaTorre")
+        {
+            yield return AvisosDoPatio();
+            yield break;
+        }
+
+        if (cenaAtual != CenaAbrigo || !chegandoAoAbrigo)
             yield break;
 
         chegandoAoAbrigo = false;
@@ -39,22 +47,57 @@ public class RotaDaIris : MonoBehaviour
             irisNoAbrigo.gameObject.SetActive(true);
 
         BolinhasBrilhantes.Desbloquear(BolinhasBrilhantes.Companheira.Iris);
+        yield return MostrarAviso("Íris está te seguindo.", 6f);
 
-        Canvas canvas = CriarCanvas("Aviso da Íris");
-        Text aviso = CriarElemento<Text>(canvas.transform, "Aviso da Íris",
-    new Vector2(.10f, .14f), new Vector2(.90f, .23f));
-        aviso.text = "Íris está te seguindo.";
+        if (mara != null)
+            mara.LiberarEtapa(6);
+
+        if (irisNoAbrigo != null)
+            irisNoAbrigo.VoltaAoAbrigo();
+    }
+
+    private IEnumerator AvisosDoPatio()
+    {
+        PlayerController lucy = FindAnyObjectByType<PlayerController>();
+        Vector3 inicio = lucy != null ? lucy.transform.position : Vector3.zero;
+
+        if (BolinhasBrilhantes.EstaSeguindo(BolinhasBrilhantes.Companheira.Nora))
+            yield return MostrarAviso("Nora está te seguindo.", 2.5f);
+
+        if (lucy == null || !BolinhasBrilhantes.TodasEstaoSeguindo())
+            yield break;
+
+        while (lucy != null)
+        {
+            Vector3 deslocamento = lucy.transform.position - inicio;
+            deslocamento.y = 0f;
+
+            if (deslocamento.sqrMagnitude >= 2.25f)
+                break;
+
+            yield return null;
+        }
+
+        if (lucy != null)
+            yield return MostrarAviso(
+                "Continue correndo, todas as mulheres estão com você.", 5f);
+    }
+
+    private IEnumerator MostrarAviso(string mensagem, float segundos)
+    {
+        Canvas canvas = CriarCanvas("Aviso das companheiras");
+        Text aviso = CriarElemento<Text>(canvas.transform, "Mensagem",
+            new Vector2(.10f, .14f), new Vector2(.90f, .23f));
+
+        aviso.text = mensagem;
         aviso.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         aviso.fontSize = 26;
         aviso.color = Color.white;
         aviso.alignment = TextAnchor.MiddleCenter;
         aviso.gameObject.AddComponent<Outline>();
 
-        yield return new WaitForSecondsRealtime(6f);
+        yield return new WaitForSecondsRealtime(segundos);
         Destroy(canvas.gameObject);
-
-        if (irisNoAbrigo != null)
-            irisNoAbrigo.VoltaAoAbrigo();
     }
 
     public void MostrarMapa()
@@ -96,11 +139,15 @@ public class RotaDaIris : MonoBehaviour
         if (string.IsNullOrWhiteSpace(cenaDoArquivo) ||
             !Application.CanStreamedLevelBeLoaded(cenaDoArquivo))
         {
-            Debug.LogWarning("Preencha Cena Do Arquivo com uma cena habilitada na Scene List.", this);
+            Debug.LogWarning($"Confira '{cenaDoArquivo}' na Scene List.", this);
             return;
         }
 
-        SceneManager.LoadScene(cenaDoArquivo);
+        var transicao = new GameObject("Transição de cena");
+        DontDestroyOnLoad(transicao);
+
+        var fade = transicao.AddComponent<TransicaoDeCenaFade>();
+        fade.Iniciar(cenaDoArquivo, "", 0.5f, 0.5f, Color.black);
     }
 
     private Canvas CriarCanvas(string nome)

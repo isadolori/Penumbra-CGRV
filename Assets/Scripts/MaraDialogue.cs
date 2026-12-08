@@ -24,6 +24,8 @@ namespace Penumbra.Dialogue
         [SerializeField] private Sprite[] quadrosDescansando;
         [SerializeField, Min(0.05f)] private float tempoPorQuadroDescanso = 0.45f;
         [SerializeField] private UnityEvent aoConcluir = new UnityEvent();
+        [SerializeField] private UnityEvent aoConcluirArquivo = new UnityEvent();
+        private const int EtapaArquivo = 6;
         [SerializeField] private Transform pontoDescanso;
         private const int EtapaAbrigo = 2;
 
@@ -35,6 +37,8 @@ namespace Penumbra.Dialogue
             new[] { "Mara", "Lucy", "Mara" },
             new[] { "Íris", "Mara", "Nora", "Lia" },
             new[] { "Mara", "Lucy", "Mara", "Lucy", "Mara" },
+            new[] { "Lucy", "Nora", "Lucy", "Nora", "Lucy" },
+            new[] { "Mara", "Lucy", "Mara", "Lucy" },
         };
 
         private static readonly string[][] Lines =
@@ -83,6 +87,21 @@ namespace Penumbra.Dialogue
                 "Abriram. A Íris está guiando as pessoas para fora.",
                 "A Lia ficou no corredor.",
                 "Vem cá. Você não precisa passar por isso sozinha.",
+            },
+            new[]
+            {
+                "Nora? A Mara disse que você podia ajudar a gente.",
+                "Vem ver. Eu encontrei o registro da revolta. Naquela noite, abriram uma passagem pra tirar você e outras pessoas do caminho dos Sentinelas.",
+                "Eu lembro da passagem. Eu nunca soube quem tinha aberto.",
+                "O livro também guarda os planos da torre. Olha, essa marca aqui é o núcleo. É dali que a luz pode voltar.",
+                "Me dá os planos, Nora. Eu vou até lá.",
+            },
+            new[]
+            {
+                "Lucy! Vocês conseguiram sair do posto?",
+                "Sim. A Íris marcou o caminho com pedrinhas. Foi assim que a gente voltou.",
+                "Ainda bem. Procura a Nora no arquivo antigo. Se alguém sabe onde estão os desenhos da torre, é ela.",
+                "Tá. A gente vai direto pra lá.",
             },
         };
 
@@ -290,8 +309,14 @@ namespace Penumbra.Dialogue
             if (reachedEnd)
             {
                 completed = true;
-                if (etapa == EtapaAbrigo) Descansar();
-                aoConcluir.Invoke();
+
+                if (etapa == EtapaAbrigo)
+                    Descansar();
+
+                if (etapa == EtapaArquivo)
+                    aoConcluirArquivo.Invoke();
+                else
+                    aoConcluir.Invoke();
             }
         }
 

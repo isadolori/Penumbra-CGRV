@@ -29,6 +29,7 @@ namespace Penumbra.Dialogue
             new[] { "Nora", "Lucy", "Nora", "Lucy", "Lia", "Nora" },
             new[] { "Nora", "Lucy", "Nora" },
             new[] { "Nora", "Íris", "Mara", "Lucy" },
+            new[] { "Lucy", "Nora", "Lucy", "Nora", "Lucy" },
         };
 
         private static readonly string[][] Lines =
@@ -62,6 +63,14 @@ namespace Penumbra.Dialogue
                 "E as pessoas estão voltando para a praça.",
                 "Ainda tem muito o que reconstruir.",
                 "A gente faz isso juntas.",
+            },
+            new[]
+            {
+                "Nora? A Mara disse que você podia ajudar a gente.",
+                "Vem ver. Eu encontrei o registro da revolta. Naquela noite, abriram uma passagem pra tirar você e outras pessoas do caminho dos Sentinelas.",
+                "Eu lembro da passagem. Eu nunca soube quem tinha aberto.",
+                "O livro também guarda os planos da torre. Olha, essa marca aqui é o núcleo. É dali que a luz pode voltar.",
+                "Me dá os planos, Nora. Eu vou até lá.",
             },
         };
 
@@ -245,6 +254,10 @@ namespace Penumbra.Dialogue
             if (reachedEnd)
             {
                 completed = true;
+
+                if (etapa == 4)
+                    BolinhasBrilhantes.Desbloquear(BolinhasBrilhantes.Companheira.Nora);
+
                 aoConcluir.Invoke();
             }
         }

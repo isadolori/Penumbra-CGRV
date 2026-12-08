@@ -16,7 +16,19 @@ public class BolinhasBrilhantes : MonoBehaviour
     private static readonly bool[] seguindo = new bool[4];
     private static BolinhasBrilhantes ativa;
     private PlayerController movimento;
+
     public enum Companheira { Lia, Mara, Iris, Nora }
+
+    public static bool EstaSeguindo(Companheira companheira)
+    {
+        return seguindo[(int)companheira];
+    }
+
+    public static bool TodasEstaoSeguindo()
+    {
+        return System.Array.TrueForAll(seguindo, desbloqueada => desbloqueada);
+    }
+
     private readonly SpriteRenderer[] bolinhas = new SpriteRenderer[4];
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 

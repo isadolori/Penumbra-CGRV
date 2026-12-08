@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400}
+  - component: {fileID: 114001}
+  - component: {fileID: 114002}
+  - component: {fileID: 65001}
+  m_Layer: 0
+  m_Name: PortalFinalTorre
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 53.94, y: 0, z: 51.45}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &114001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2489fa45249357f98a5d055dff979b31, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CenasFinalTorre
+  quadrosCorredor:
+  - {fileID: 2800000, guid: fbf4485c13e3579fad6650857b585bd1, type: 3}
+  - {fileID: 2800000, guid: b3acf857519e54c1866451a57780c1db, type: 3}
+  - {fileID: 2800000, guid: caeb09c444ed59e6ac50bedaec6e5365, type: 3}
+  - {fileID: 2800000, guid: dc12dc47c4db58a48de9120752ea1a6f, type: 3}
+  quadrosCeu:
+  - {fileID: 2800000, guid: eae40c8ebadb5c3f84cb1c7f3336d8c5, type: 3}
+  - {fileID: 2800000, guid: a386d953ae2f5c1b9275a9f35a4b5bb5, type: 3}
+  - {fileID: 2800000, guid: 274211e5ff48588ba84ba94b4eedebbe, type: 3}
+  - {fileID: 2800000, guid: 30c9643bdff65bc5bdf89c83dc45598e, type: 3}
+  - {fileID: 2800000, guid: 8d93616769bd50018560c91b3124feb2, type: 3}
+  molduraDialogo: {fileID: 4567298598502439368, guid: 573472bdaa103844d9138a7cf23d7646, type: 3}
+  duracaoTransicao: 0.45
+--- !u!114 &114002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b38c414057db5723b9fd688f7a45cd47, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PortalFinalTorre
+  cenas: {fileID: 114001}
+  cenaDoNucleo: SceneTorreNucleo
+--- !u!65 &65001
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.4, y: 2.1, z: 0.9}
+  m_Center: {x: 0, y: 1.05, z: 0}

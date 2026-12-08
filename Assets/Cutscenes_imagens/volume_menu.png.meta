@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e9895a8448c768140ac37b29bed234a3
+guid: 2d5ff193850a84b4c8830c1af392fea5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1808543538397063637
-    second: sair_manu]_0
+      213: -5588585341202184811
+    second: volume_menu_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sair_manu]_0
+      name: volume_menu_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 403
-        height: 325
+        width: 475
+        height: 195
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5d92cfe14cc391910800000000000000
-      internalID: 1808543538397063637
+      spriteID: 59540b4ed3b5172b0800000000000000
+      internalID: -5588585341202184811
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sair_manu]_0: 1808543538397063637
+      volume_menu_0: -5588585341202184811
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

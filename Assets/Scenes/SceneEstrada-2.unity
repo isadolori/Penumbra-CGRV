@@ -30365,7 +30365,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.06666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 29536eea9a4f9034eb4703e9a1894635, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 7932c5e6864c48f43b100d1076d03497, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &695233218 stripped
 GameObject:
@@ -63279,14 +63279,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   currentMode: 1
-  speed: 6
-  grountDist: 0.8
+  speedPlataforma: 6
+  speedTopDown: 4.5
+  maxSlopeAngle: 50
+  stickToGround: 2
   jumpForce: 4
   groundCheckDistance: 0.2
   terrainLayer:
     serializedVersion: 2
     m_Bits: 64
   rb: {fileID: 1650248566}
+  col: {fileID: 0}
   cameraModeController: {fileID: 588882952}
   sr: {fileID: 713118535}
   comLanterna: 0

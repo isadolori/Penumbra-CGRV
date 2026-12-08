@@ -8,24 +8,33 @@ public class PlayerController : MonoBehaviour
     public GameMode currentMode = GameMode.Platformer;
 
     [Header("Movimentação")]
-    public float speed = 2f;
-    public float grountDist = 0.21f;
+    public float speedPlataforma = 6f;
+    public float speedTopDown = 4.5f;
+
+    [Header("Rampas")]
+    public float maxSlopeAngle = 50f;
+    public float stickToGround = 2f;
 
     [Header("Salto")]
     public float jumpForce = 4f;
     public float groundCheckDistance = 0.2f;
-    private bool isGrounded;
 
     [Header("Referências")]
     public LayerMask terrainLayer;
     public Rigidbody rb;
+    public Collider col;
     public CameraModeController cameraModeController;
     public SpriteRenderer sr;
     public bool comLanterna;
     public Animator anim;
-    public RuntimeAnimatorController animatorComLanterna; 
+    public RuntimeAnimatorController animatorComLanterna;
     private RuntimeAnimatorController animatorSemLanterna;
-
+    private bool isGrounded;
+    private Vector3 groundNormal = Vector3.up;
+    private float groundAngle;
+    private float ignoreGroundUntil;
+    private float inputX, inputY;
+    private bool jumpRequested;
     private Vector3 knockback;
     private float knockbackUntil;
     private float knockbackStart;
@@ -41,80 +50,94 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        if (rb == null) 
-            rb = gameObject.GetComponent<Rigidbody>();
-        
-        if (anim == null)
-            anim = GetComponentInChildren<Animator>();
-        
+        if (rb == null) rb = GetComponent<Rigidbody>();
+        if (col == null) col = GetComponent<Collider>();
+        if (anim == null) anim = GetComponentInChildren<Animator>();
+
+        rb.isKinematic = false;
         rb.freezeRotation = true;
+        rb.constraints &= ~RigidbodyConstraints.FreezePositionY;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
         if (currentMode == GameMode.Platformer)
             rb.constraints |= RigidbodyConstraints.FreezePositionZ;
         else
             rb.constraints &= ~RigidbodyConstraints.FreezePositionZ;
 
         if (anim != null)
-        animatorSemLanterna = anim.runtimeAnimatorController;
-   
-        // if (PlayerPrefs.GetInt("TemLanterna", 0) == 1)
-        // {
-        //     EquiparLanterna();
-        // }
-    
+            animatorSemLanterna = anim.runtimeAnimatorController;
     }
 
     void Update()
     {
-        if (Keyboard.current == null) return;
-
-        RaycastHit hit;
-        Vector3 origin = transform.position + Vector3.up * 0.1f; 
-
-        bool groundFound = Physics.Raycast(origin, Vector3.down, out hit, groundCheckDistance + 0.1f, terrainLayer);
-        isGrounded = groundFound;
-
         var kb = Keyboard.current;
-        float x = GetAxis(kb.dKey, kb.aKey) + GetAxis(kb.rightArrowKey, kb.leftArrowKey);
-        float y = GetAxis(kb.wKey, kb.sKey) + GetAxis(kb.upArrowKey, kb.downArrowKey);
+        if (kb == null) return;
 
-        Vector3 targetVelocity = Vector3.zero;
+        inputX = Mathf.Clamp(GetAxis(kb.dKey, kb.aKey) + GetAxis(kb.rightArrowKey, kb.leftArrowKey), -1f, 1f);
+        inputY = Mathf.Clamp(GetAxis(kb.wKey, kb.sKey) + GetAxis(kb.upArrowKey, kb.downArrowKey), -1f, 1f);
 
-        if (currentMode == GameMode.Platformer)
+        if (currentMode == GameMode.Platformer && kb.spaceKey.wasPressedThisFrame)
+            jumpRequested = true;
+
+        // Vira o sprite para esquerda/direita
+        if (sr != null)
         {
-            rb.useGravity = true;
-            Vector3 moveDir = new Vector3(x, 0f, 0f);
-
-            if (isGrounded)
-            {
-                moveDir = Vector3.ProjectOnPlane(moveDir, hit.normal).normalized;
-            }
-
-            targetVelocity = moveDir * speed;
-            targetVelocity.y = rb.linearVelocity.y; 
-            speed = 6f;
-            if (kb.spaceKey.wasPressedThisFrame && isGrounded)
-            {
-                targetVelocity.y = jumpForce;
-            }
+            if (inputX < 0) sr.flipX = true;
+            else if (inputX > 0) sr.flipX = false;
         }
-        else if (currentMode == GameMode.TopDown)
+
+        AtualizarAnimacao(inputX, inputY);
+    }
+
+    void FixedUpdate()
+    {
+        CheckGround();
+
+        Vector3 move = GetMoveDirection();
+        float spd = currentMode == GameMode.Platformer ? speedPlataforma : speedTopDown;
+        Vector3 horizontal = move * spd;
+
+        Vector3 target;
+        bool podeAndar = isGrounded && groundAngle <= maxSlopeAngle;
+
+        if (podeAndar)
         {
             rb.useGravity = false;
-            Quaternion view = cameraModeController != null
-                ? cameraModeController.MovementRotation : Quaternion.identity;
-            Quaternion yaw = Quaternion.Euler(0f, view.eulerAngles.y, 0f);
-            Vector3 moveDir = yaw * Vector3.ClampMagnitude(new Vector3(x, 0f, y), 1f);
-            speed = 4.5f;
-            if (isGrounded)
+            target = AlongSlope(horizontal, groundNormal);
+
+            if (horizontal.sqrMagnitude > 0.0001f)
+                target -= groundNormal * stickToGround;
+
+            if (jumpRequested)
             {
-                moveDir = Vector3.ProjectOnPlane(moveDir, hit.normal).normalized;
-                targetVelocity = moveDir * speed;
-            }
-            else
-            {
-                targetVelocity = moveDir * speed + Vector3.down * 5f;
+                target = horizontal;
+                target.y = jumpForce;
+                rb.useGravity = true;
+                isGrounded = false;
+                ignoreGroundUntil = Time.fixedTime + 0.15f;
             }
         }
+        else
+        {
+            rb.useGravity = true;
+
+            if (isGrounded)
+            {
+                Vector3 n = groundNormal; n.y = 0f;
+                if (n.sqrMagnitude > 0.0001f)
+                {
+                    n.Normalize();
+                    float d = Vector3.Dot(horizontal, n);
+                    if (d < 0f) horizontal -= n * d;
+                }
+            }
+
+            target = horizontal;
+            target.y = rb.linearVelocity.y;
+        }
+
+        jumpRequested = false;
 
         if (Time.time < knockbackUntil)
         {
@@ -127,58 +150,78 @@ public class PlayerController : MonoBehaviour
             {
                 push = Vector3.ProjectOnPlane(push, wall.normal);
                 push.y = 0f;
-                }
-            if (currentMode == GameMode.Platformer) push.z = 0f;
-            targetVelocity += push;
-        }
-        rb.linearVelocity = targetVelocity;
-
-        // Vira o sprite para esquerda/direita
-        if (sr != null && x < 0)
-        {
-            sr.flipX = true;
-        }
-        else if (sr != null && x > 0)
-        {
-            sr.flipX = false;
+            }
+            target += push;
         }
 
-        AtualizarAnimacao(x, y);
+        if (currentMode == GameMode.Platformer) target.z = 0f;
+        rb.linearVelocity = target;
+    }
+
+    private void CheckGround()
+    {
+        isGrounded = false;
+        groundNormal = Vector3.up;
+        groundAngle = 0f;
+
+        if (Time.fixedTime < ignoreGroundUntil || col == null) return;
+
+        Bounds b = col.bounds;
+        float castRadius = Mathf.Min(b.extents.x, b.extents.z) * 0.9f;
+        float dist = (b.extents.y - castRadius) + groundCheckDistance;
+
+        int mask = terrainLayer.value != 0 ? terrainLayer.value : Physics.DefaultRaycastLayers;
+
+      
+        if (Physics.SphereCast(b.center, castRadius, Vector3.down, out RaycastHit hit,
+            dist, mask, QueryTriggerInteraction.Ignore))
+        {
+            if (hit.collider.attachedRigidbody == rb) return;
+            isGrounded = true;
+            groundNormal = hit.normal;
+            groundAngle = Vector3.Angle(hit.normal, Vector3.up);
+        }
+    }
+
+    private static Vector3 AlongSlope(Vector3 horizontal, Vector3 n)
+    {
+        if (horizontal.sqrMagnitude < 0.0001f) return Vector3.zero;
+        Vector3 v = horizontal;
+        v.y = -(n.x * horizontal.x + n.z * horizontal.z) / Mathf.Max(n.y, 0.01f);
+        return v.normalized * horizontal.magnitude;
+    }
+
+    private Vector3 GetMoveDirection()
+    {
+        if (currentMode == GameMode.Platformer)
+            return new Vector3(inputX, 0f, 0f);
+
+        Quaternion view = cameraModeController != null
+            ? cameraModeController.MovementRotation : Quaternion.identity;
+        Quaternion yaw = Quaternion.Euler(0f, view.eulerAngles.y, 0f);
+        return yaw * Vector3.ClampMagnitude(new Vector3(inputX, 0f, inputY), 1f);
     }
 
     private void AtualizarAnimacao(float x, float y)
     {
         if (anim == null) return;
 
-        bool isMoving = (currentMode == GameMode.Platformer) 
-            ? Mathf.Abs(x) > 0.01f 
+        bool isMoving = (currentMode == GameMode.Platformer)
+            ? Mathf.Abs(x) > 0.01f
             : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
 
         anim.SetBool("IsRunning", isMoving);
-
-   
-        if (currentMode == GameMode.Platformer)
-        {
-            anim.SetFloat("MoveX", Mathf.Abs(x)); 
-            anim.SetFloat("MoveZ", 0f);
-        }
-        else if (currentMode == GameMode.TopDown)
-        {
-            anim.SetFloat("MoveX", Mathf.Abs(x));
-            anim.SetFloat("MoveZ", y); 
-        }
+        anim.SetFloat("MoveX", Mathf.Abs(x));
+        anim.SetFloat("MoveZ", currentMode == GameMode.TopDown ? y : 0f);
     }
 
-  
     public void EquiparLanterna()
     {
         PlayerPrefs.SetInt("TemLanterna", 1);
         PlayerPrefs.Save();
 
         if (anim != null && animatorComLanterna != null)
-        {
             anim.runtimeAnimatorController = animatorComLanterna;
-        }
     }
 
     public void RemoverLanterna()
@@ -188,15 +231,15 @@ public class PlayerController : MonoBehaviour
         PlayerPrefs.Save();
 
         if (anim != null && animatorSemLanterna != null)
-        {
             anim.runtimeAnimatorController = animatorSemLanterna;
-        }
     }
 
-    private float GetAxis(UnityEngine.InputSystem.Controls.KeyControl positiveKey, UnityEngine.InputSystem.Controls.KeyControl negativeKey)
+    private float GetAxis(UnityEngine.InputSystem.Controls.KeyControl positiveKey,
+                          UnityEngine.InputSystem.Controls.KeyControl negativeKey)
     {
         return (positiveKey.isPressed ? 1f : 0f) - (negativeKey.isPressed ? 1f : 0f);
     }
+
 
     public void SetGameMode(GameMode mode)
     {

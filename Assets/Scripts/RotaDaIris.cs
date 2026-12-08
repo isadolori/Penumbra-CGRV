@@ -134,12 +134,13 @@ public class RotaDaIris : MonoBehaviour
         SceneManager.LoadScene(CenaAbrigo);
     }
 
-    public void IrAoArquivo()
+    public void IrAoArquivo() => CarregarComFade(cenaDoArquivo, this);
+
+    public static void CarregarComFade(string destino, Object origem)
     {
-        if (string.IsNullOrWhiteSpace(cenaDoArquivo) ||
-            !Application.CanStreamedLevelBeLoaded(cenaDoArquivo))
+        if (string.IsNullOrWhiteSpace(destino) || !Application.CanStreamedLevelBeLoaded(destino))
         {
-            Debug.LogWarning($"Confira '{cenaDoArquivo}' na Scene List.", this);
+            Debug.LogWarning($"Confira '{destino}' na Scene List.", origem);
             return;
         }
 
@@ -147,7 +148,7 @@ public class RotaDaIris : MonoBehaviour
         DontDestroyOnLoad(transicao);
 
         var fade = transicao.AddComponent<TransicaoDeCenaFade>();
-        fade.Iniciar(cenaDoArquivo, "", 0.5f, 0.5f, Color.black);
+        fade.Iniciar(destino, "", 0.5f, 0.5f, Color.black);
     }
 
     private Canvas CriarCanvas(string nome)

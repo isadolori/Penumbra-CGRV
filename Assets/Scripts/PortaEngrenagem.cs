@@ -9,6 +9,7 @@ public class PortaEngrenagem : MonoBehaviour
     public GameObject textoSemEngrenagem;
     [Header("Ação ao Abrir")]
     public UnityEvent aoAbrirPorta;
+    [SerializeField] private string cenaAoAbrir;
     private bool playerPerto = false;
     private bool portaAberta = false;
 
@@ -30,6 +31,13 @@ public class PortaEngrenagem : MonoBehaviour
 
     private void AbrirPorta()
     {
+        if (!string.IsNullOrEmpty(cenaAoAbrir) &&
+            !UnityEngine.Application.CanStreamedLevelBeLoaded(cenaAoAbrir))
+        {
+            Debug.LogWarning($"Habilite '{cenaAoAbrir}' na lista de cenas.", this);
+            return;
+        }
+
         portaAberta = true;
         EngrenagemColetavel.temEngrenagem = false; // Usa/consome a engrenagem
 
@@ -37,6 +45,8 @@ public class PortaEngrenagem : MonoBehaviour
             textoUsarEngrenagem.SetActive(false);
 
         aoAbrirPorta?.Invoke();
+        if (!string.IsNullOrEmpty(cenaAoAbrir))
+            RotaDaIris.CarregarComFade(cenaAoAbrir, this);
     }
 
     private void OnTriggerEnter(Collider other)

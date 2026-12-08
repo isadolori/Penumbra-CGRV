@@ -3136,6 +3136,34 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 94493f4b1f6c1b34a93320aceda8ec07, type: 2}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 700000001}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RotaDaIris, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: IrAoArquivo
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15503,6 +15531,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e9267ea7ab854749ad9c771214890c1, type: 3}
+--- !u!114 &700000001 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 710003, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+  m_PrefabInstance: {fileID: 1669450773}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93cf2d90be745bcea68d9d9a2853d0fd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RotaDaIris
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

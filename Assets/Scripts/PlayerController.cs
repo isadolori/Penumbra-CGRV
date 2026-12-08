@@ -30,6 +30,8 @@ public class PlayerController : MonoBehaviour
     public RuntimeAnimatorController animatorComLanterna;
     private RuntimeAnimatorController animatorSemLanterna;
     public Vector3 DirecaoMovimento { get; private set; }
+    private RuntimeAnimatorController controladorVerificado;
+    private bool temMoveX, temMoveZ;
     private bool isGrounded;
     private Vector3 groundNormal = Vector3.up;
     private float groundAngle;
@@ -211,8 +213,19 @@ public class PlayerController : MonoBehaviour
             : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
 
         anim.SetBool("IsRunning", isMoving);
-        anim.SetFloat("MoveX", Mathf.Abs(x));
-        anim.SetFloat("MoveZ", currentMode == GameMode.TopDown ? y : 0f);
+        if (controladorVerificado != anim.runtimeAnimatorController)
+        {
+            controladorVerificado = anim.runtimeAnimatorController;
+            temMoveX = temMoveZ = false;
+            foreach (var parametro in anim.parameters)
+            {
+                if (parametro.type != AnimatorControllerParameterType.Float) continue;
+                if (parametro.name == "MoveX") temMoveX = true;
+                if (parametro.name == "MoveZ") temMoveZ = true;
+            }
+        }
+        if (temMoveX) anim.SetFloat("MoveX", Mathf.Abs(x));
+        if (temMoveZ) anim.SetFloat("MoveZ", currentMode == GameMode.TopDown ? y : 0f);
     }
 
     public void EquiparLanterna()

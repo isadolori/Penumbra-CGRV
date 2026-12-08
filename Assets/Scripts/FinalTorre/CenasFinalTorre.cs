@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -62,22 +63,51 @@ public sealed class CenasFinalTorre : MonoBehaviour
         Fechar();
     }
 
+    public void ExibirFinalDaTorre()
+    {
+        if (!pausado && FinalPronto)
+            StartCoroutine(VoltarAoInicio());
+        else if (!FinalPronto)
+            Debug.LogError("Preencha os cinco quadros do encerramento da torre.", this);
+    }
+
+    private IEnumerator VoltarAoInicio()
+    {
+        yield return MostrarFinal();
+        if (Application.CanStreamedLevelBeLoaded("SceneTelaInicial"))
+            SceneManager.LoadScene("SceneTelaInicial");
+        else
+            Debug.LogError("Habilite SceneTelaInicial na lista de cenas.", this);
+    }
+
     public IEnumerator MostrarFinal()
     {
         Abrir();
         for (int i = 0; i < FalasFim.Length; i++)
         {
             int quadro = i - 3;
-            bool ultimo = i == FalasFim.Length - 1;
-            string comando = ultimo ? "E / Enter · voltar ao menu" : "E / Enter · avançar";
-            yield return Mostrar(quadro >= 0 ? quadrosCeu[quadro] : null, FalasFim[i], default, comando);
+            yield return Mostrar(quadro >= 0 ? quadrosCeu[quadro] : null,
+                FalasFim[i], default, "E / Enter · avançar");
 
             if (string.IsNullOrEmpty(FalasFim[i].texto))
                 yield return new WaitForSecondsRealtime(1.25f);
             else
                 yield return AguardarAvanco(0.25f);
         }
+        yield return MostrarAgradecimento();
         Fechar();
+    }
+
+    private IEnumerator MostrarAgradecimento()
+    {
+        cartinha.alpha = 0f;
+        imagem.gameObject.SetActive(false);
+        imagemAnterior.gameObject.SetActive(false);
+        fundo.color = Color.black;
+        Text mensagem = CriarTexto("Agradecimento", tela.transform, 52, TextAnchor.MiddleCenter,
+            new Vector2(.12f, .35f), new Vector2(.88f, .65f));
+        mensagem.text = "Obrigada por jogar!";
+        yield return new WaitForSecondsRealtime(3f);
     }
 
     private static bool TemQuadros(Texture2D[] quadros, int quantidade)

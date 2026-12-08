@@ -6,16 +6,14 @@ public enum GameMode { TopDown, Platformer }
 public class PlayerController : MonoBehaviour
 {
     public GameMode currentMode = GameMode.Platformer;
-
     [Header("Movimentação")]
     public float speed = 2f;
     public float grountDist = 0.21f;
-
     [Header("Salto")]
     public float jumpForce = 4f;
     public float groundCheckDistance = 0.2f;
     private bool isGrounded;
-
+    public Vector3 DirecaoMovimento { get; private set;}
     [Header("Referências")]
     public LayerMask terrainLayer;
     public Rigidbody rb;
@@ -25,7 +23,6 @@ public class PlayerController : MonoBehaviour
     public Animator anim;
     public RuntimeAnimatorController animatorComLanterna; 
     private RuntimeAnimatorController animatorSemLanterna;
-
     private Vector3 knockback;
     private float knockbackUntil;
     private float knockbackStart;
@@ -42,53 +39,41 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         if (rb == null) 
-            rb = gameObject.GetComponent<Rigidbody>();
-        
+            rb = gameObject.GetComponent<Rigidbody>();        
         if (anim == null)
-            anim = GetComponentInChildren<Animator>();
-        
+            anim = GetComponentInChildren<Animator>();        
         rb.freezeRotation = true;
         if (currentMode == GameMode.Platformer)
             rb.constraints |= RigidbodyConstraints.FreezePositionZ;
         else
             rb.constraints &= ~RigidbodyConstraints.FreezePositionZ;
-
         if (anim != null)
-        animatorSemLanterna = anim.runtimeAnimatorController;
-   
+        animatorSemLanterna = anim.runtimeAnimatorController;   
         // if (PlayerPrefs.GetInt("TemLanterna", 0) == 1)
         // {
         //     EquiparLanterna();
-        // }
-    
+        // }    
     }
 
     void Update()
     {
         if (Keyboard.current == null) return;
-
         RaycastHit hit;
         Vector3 origin = transform.position + Vector3.up * 0.1f; 
-
         bool groundFound = Physics.Raycast(origin, Vector3.down, out hit, groundCheckDistance + 0.1f, terrainLayer);
         isGrounded = groundFound;
-
         var kb = Keyboard.current;
         float x = GetAxis(kb.dKey, kb.aKey) + GetAxis(kb.rightArrowKey, kb.leftArrowKey);
         float y = GetAxis(kb.wKey, kb.sKey) + GetAxis(kb.upArrowKey, kb.downArrowKey);
-
         Vector3 targetVelocity = Vector3.zero;
-
         if (currentMode == GameMode.Platformer)
         {
             rb.useGravity = true;
             Vector3 moveDir = new Vector3(x, 0f, 0f);
-
             if (isGrounded)
             {
                 moveDir = Vector3.ProjectOnPlane(moveDir, hit.normal).normalized;
             }
-
             targetVelocity = moveDir * speed;
             targetVelocity.y = rb.linearVelocity.y; 
             speed = 6f;
@@ -104,6 +89,7 @@ public class PlayerController : MonoBehaviour
                 ? cameraModeController.MovementRotation : Quaternion.identity;
             Quaternion yaw = Quaternion.Euler(0f, view.eulerAngles.y, 0f);
             Vector3 moveDir = yaw * Vector3.ClampMagnitude(new Vector3(x, 0f, y), 1f);
+            if (moveDir.sqrMagnitude > 0.001f) DirecaoMovimento = moveDir.normalized;
             speed = 4.5f;
             if (isGrounded)
             {
@@ -132,7 +118,6 @@ public class PlayerController : MonoBehaviour
             targetVelocity += push;
         }
         rb.linearVelocity = targetVelocity;
-
         // Vira o sprite para esquerda/direita
         if (sr != null && x < 0)
         {
@@ -142,21 +127,16 @@ public class PlayerController : MonoBehaviour
         {
             sr.flipX = false;
         }
-
         AtualizarAnimacao(x, y);
     }
 
     private void AtualizarAnimacao(float x, float y)
     {
         if (anim == null) return;
-
         bool isMoving = (currentMode == GameMode.Platformer) 
             ? Mathf.Abs(x) > 0.01f 
             : (Mathf.Abs(x) > 0.01f || Mathf.Abs(y) > 0.01f);
-
-        anim.SetBool("IsRunning", isMoving);
-
-   
+        anim.SetBool("IsRunning", isMoving);   
         if (currentMode == GameMode.Platformer)
         {
             anim.SetFloat("MoveX", Mathf.Abs(x)); 
@@ -168,13 +148,11 @@ public class PlayerController : MonoBehaviour
             anim.SetFloat("MoveZ", y); 
         }
     }
-
   
     public void EquiparLanterna()
     {
         PlayerPrefs.SetInt("TemLanterna", 1);
         PlayerPrefs.Save();
-
         if (anim != null && animatorComLanterna != null)
         {
             anim.runtimeAnimatorController = animatorComLanterna;
@@ -186,7 +164,6 @@ public class PlayerController : MonoBehaviour
         comLanterna = false;
         PlayerPrefs.SetInt("TemLanterna", 0);
         PlayerPrefs.Save();
-
         if (anim != null && animatorSemLanterna != null)
         {
             anim.runtimeAnimatorController = animatorSemLanterna;
@@ -202,6 +179,7 @@ public class PlayerController : MonoBehaviour
     {
         if (currentMode == mode) return;
         currentMode = mode;
+        DirecaoMovimento = Vector3.zero;
         if (rb == null) rb = GetComponent<Rigidbody>();
         if (rb == null) return;
         // Lock the lateral plane at the current depth, never teleport to Z = 0.

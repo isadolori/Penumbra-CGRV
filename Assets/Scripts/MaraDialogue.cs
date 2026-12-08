@@ -21,13 +21,16 @@ namespace Penumbra.Dialogue
         public string textoInteracao = "E - conversar com Mara";
         [SerializeField] private int etapaInicial;
         [SerializeField] private Sprite molduraDialogo;
+        [SerializeField] private Sprite[] quadrosDescansando;
+        [SerializeField, Min(0.05f)] private float tempoPorQuadroDescanso = 0.45f;
         [SerializeField] private UnityEvent aoConcluir = new UnityEvent();
+        private const int EtapaAbrigo = 2;
 
         private static readonly string[][] Speakers =
         {
             new[] { "Mara", "Lucy", "Mara", "Lia", "Mara" },
             new[] { "Lucy", "Mara", "Mara" },
-            new[] { "Mara", "Lucy", "Mara", "Lia", "Lucy", "Mara" },
+            new[] { "Mara", "Lucy", "Mara", "Lucy", "Mara", "Lucy", "Mara" },
             new[] { "Mara", "Lucy", "Mara" },
             new[] { "Íris", "Mara", "Nora", "Lia" },
             new[] { "Mara", "Lucy", "Mara", "Lucy", "Mara" },
@@ -54,8 +57,9 @@ namespace Penumbra.Dialogue
                 "Aqui dentro vocês podem respirar um pouco.",
                 "Você cuida de todo mundo sozinha?",
                 "Faço o que consigo. Desde a revolta, muita gente chega sem saber para onde ir.",
-                "Vou buscar água para você.",
-                "E eu fico de vigia. Pode descansar, Mara.",
+                "Toma, Mara. Trouxe um copo de água pra você.",
+                "Obrigada. Sei de alguém que pode ajudar vocês. A Íris. Ouvi dizer que ela está presa no posto de vigilância.",
+                "A gente vai procurar a Íris. Bebe sua água e descansa um pouco.",
                 "Só por um instante... obrigada.",
             },
             new[]
@@ -87,6 +91,9 @@ namespace Penumbra.Dialogue
         private bool isOpen;
         private bool isTyping;
         private bool completed;
+        private bool esperandoLucySair;
+        private bool animandoDescanso;
+        private float inicioDescanso;
         private bool paused;
         private float previousTimeScale;
         private Canvas canvas;
@@ -103,7 +110,7 @@ namespace Penumbra.Dialogue
 
         public void Entrada() => LiberarEtapa(0);
         public void PortaAberta() => LiberarEtapa(1);
-        public void Abrigo() => LiberarEtapa(2);
+        public void Abrigo() => LiberarEtapa(EtapaAbrigo);
         public void DepoisDoDescanso() => LiberarEtapa(3);
         public void PortoesDaTorre() => LiberarEtapa(4);
         public void SaidaDaTorre() => LiberarEtapa(5);
@@ -124,6 +131,11 @@ namespace Penumbra.Dialogue
 
         private void Start()
         {
+            if (player == null)
+            {
+                PlayerController lucy = FindFirstObjectByType<PlayerController>();
+                if (lucy != null) player = lucy.transform;
+            }
             etapa = Mathf.Clamp(etapaInicial, 0, Lines.Length - 1);
             liberada = liberadoAoIniciar;
             BuildInterface();
@@ -154,13 +166,17 @@ namespace Penumbra.Dialogue
                 }
                 return;
             }
-
             bool nearby = false;
             if (player != null)
             {
                 Vector3 difference = player.position - transform.position;
                 difference.y = 0f;
                 nearby = difference.sqrMagnitude <= interactionDistance * interactionDistance;
+                if (esperandoLucySair && !nearby)
+                {
+                    esperandoLucySair = false;
+                    BolinhasBrilhantes.Desbloquear(BolinhasBrilhantes.Companheira.Mara);
+                }
             }
             bool podeConversar = interacaoPorProximidade && liberada && !completed && nearby;
             promptText.gameObject.SetActive(podeConversar);
@@ -171,6 +187,13 @@ namespace Penumbra.Dialogue
 
         private void LateUpdate()
         {
+            if (visual == null) return;
+            if (animandoDescanso)
+            {
+                int quadro = Mathf.FloorToInt((Time.time - inicioDescanso) / tempoPorQuadroDescanso);
+                Sprite sprite = quadrosDescansando[quadro % quadrosDescansando.Length];
+                if (sprite != null) visual.sprite = sprite;
+            }
             if (!faceCamera || visual == null) return;
             Camera activeCamera = Camera.main;
             if (activeCamera != null) visual.transform.rotation = activeCamera.transform.rotation;
@@ -264,8 +287,21 @@ namespace Penumbra.Dialogue
             if (reachedEnd)
             {
                 completed = true;
+                if (etapa == EtapaAbrigo) Descansar();
                 aoConcluir.Invoke();
             }
+        }
+
+        private void Descansar()
+        {
+            esperandoLucySair = true;
+            if (visual == null || quadrosDescansando == null ||
+                quadrosDescansando.Length == 0 || quadrosDescansando[0] == null) return;
+            Animator animador = GetComponentInChildren<Animator>();
+            if (animador != null) animador.enabled = false;
+            visual.sprite = quadrosDescansando[0];
+            animandoDescanso = true;
+            inicioDescanso = Time.time;
         }
 
         private void RestoreWorld()
@@ -308,7 +344,6 @@ namespace Penumbra.Dialogue
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = .5f;
-
             panel = new GameObject("CaixaDialogo", typeof(RectTransform), typeof(Image));
             panel.transform.SetParent(root.transform, false);
             SetRect(panel.GetComponent<RectTransform>(), new Vector2(.06f, .04f), new Vector2(.94f, .32f));
@@ -320,7 +355,6 @@ namespace Penumbra.Dialogue
                 image.color = Color.white;
             }
             image.raycastTarget = false;
-
             speakerText = MakeText("Nome", panel.transform, 30, TextAnchor.MiddleCenter,
                 new Vector2(.075f, .75f), new Vector2(.26f, .89f));
             lineText = MakeText("Fala", panel.transform, 30, TextAnchor.UpperLeft,

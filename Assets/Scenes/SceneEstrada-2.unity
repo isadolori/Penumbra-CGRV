@@ -30365,7 +30365,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.06666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 29536eea9a4f9034eb4703e9a1894635, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: b2439287fa5d6314ca08ced8b2f8244e, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &695233218 stripped
 GameObject:
@@ -30438,6 +30438,7 @@ GameObject:
   - component: {fileID: 713118535}
   - component: {fileID: 713118533}
   - component: {fileID: 713118536}
+  - component: {fileID: 713118537}
   m_Layer: 8
   m_Name: Lucy
   m_TagString: Untagged
@@ -30481,6 +30482,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1174357976}
+  - {fileID: 1304672102}
   m_Father: {fileID: 1650248568}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &713118535
@@ -30557,6 +30559,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpriteBillboard
   cameraTransform: {fileID: 588882951}
   yawCorrection: 0
+--- !u!114 &713118537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713118532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b822f3cab9eac8d489e17a9c6e01aeea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LancarFeitico
+  visual: {fileID: 713118535}
+  mao: {fileID: 1304672102}
+  poses:
+  - {fileID: -4201217731818207904, guid: d3b7c1d1214c18d4fa777c2d2514260f, type: 3}
+  - {fileID: 1658693907, guid: d3b7c1d1214c18d4fa777c2d2514260f, type: 3}
+  efeito:
+  - {fileID: 7773031391787181946, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1963681950, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1919382176, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: -671946888, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 308752754, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1531719256, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: 1418934195, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  - {fileID: -264792415, guid: d8354da3b0f625446a71a395da107557, type: 3}
+  usarTeclaR: 1
+  controle: {fileID: 0}
+  velocidade: 7
+  tamanhoDoEfeito: 2
+  duracao: 0.8
+  tempoPorQuadro: 0.07
+  repetirEfeito: 1
+  explosao:
+  - {fileID: 7773031391787181946, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1366896343, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -757973755, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -1619105251, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 471109541, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1134261223, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 900203554, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1585712808, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1083276187, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -65350300, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -741559921, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: -1598032466, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 356482648, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 193367029, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1439384208, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 853370506, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  - {fileID: 1673432888, guid: 14a99533183b814459052b5f6f414c33, type: 3}
+  tempoPorQuadroImpacto: 0.07
+  dano: 1
+  raioAcerto: 0.22
 --- !u!1001 &717605053
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49281,6 +49337,37 @@ MonoBehaviour:
   wallRenderer: {fileID: 0}
   transparentMaterials:
   - {fileID: 2100000, guid: 7a606e60c15d0e54a999d12bb8df33ea, type: 2}
+--- !u!1 &1304672101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1304672102}
+  m_Layer: 8
+  m_Name: MaoFeitico
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1304672102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1304672101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.135, y: 0.034, z: -0.022}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 713118534}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1310275016 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2455139026258750306, guid: fcb147e9783f9e545a53c761773e053c, type: 3}

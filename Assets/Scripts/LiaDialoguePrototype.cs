@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Penumbra.Dialogue
 {
@@ -13,6 +14,8 @@ namespace Penumbra.Dialogue
     {
         [Header("Arraste o Player da cena para este campo")]
         public Transform player;
+        [SerializeField] private BolinhasBrilhantes bolinhas;
+        [SerializeField] private string cenaDepoisDaLia = "SceneEstrada-2";
         [Min(0.1f)] public float interactionDistance = 2f;
         [Header("Visual da Lia")]
         public SpriteRenderer visual;
@@ -28,12 +31,13 @@ namespace Penumbra.Dialogue
         private bool lanternaEntregue;
         [SerializeField] private PlayableDirector diretorCutscene;
         private bool emCutscene;
-
+        
         private static readonly string[] Speakers = {
             "Lucy", "Lia", "Lucy", "Lia", "Lucy",
             "Lia", "Lucy", "Lia", "Lucy", "Lia",
             "Lucy", "Lia", "Lucy", "Lia", "Lucy"
         };
+
         private static readonly string[] Lines = {
             "Ei… tem alguém aí?",
             "Fala baixo. Os Sentinelas passaram por aqui agora.",
@@ -51,10 +55,12 @@ namespace Penumbra.Dialogue
             "Antes de ir, preciso achar uma peça da lanterna. Perdi perto de uma passagem vigiada.",
             "Então a gente procura juntas."
         };
+
         private static readonly string[] SpeakersAposConserto =
         {
             "Lucy", "Lia", "Lia"
         };
+
         private static readonly string[] LinesAposConserto =
         {
             "Lia… olha a folha.",
@@ -99,7 +105,6 @@ namespace Penumbra.Dialogue
                 }
                 return;
             }
-
             bool nearby = false;
             if (player != null)
             {
@@ -109,9 +114,7 @@ namespace Penumbra.Dialogue
             }
           bool podeConversar = nearby && (!completed || lanternaConsertada);
             bool podeEntregar = nearby && lanternaConsertada && !lanternaEntregue;
-
             promptText.gameObject.SetActive(podeConversar || podeEntregar);
-
             if (podeEntregar)
             {
                 promptText.text = "E - falar com Lia sobre a lanterna\n\nX - para dar a lanterna para Lia";
@@ -124,7 +127,6 @@ namespace Penumbra.Dialogue
             {
                 promptText.text = "E - conversar com Lia";
             }
-
             if (keyboard != null)
             {
                 if (podeConversar && keyboard.eKey.wasPressedThisFrame)
@@ -138,7 +140,7 @@ namespace Penumbra.Dialogue
                     IniciarCutscene();
                 }
             }
-                    }
+        }
 
         private void LateUpdate()
         {
@@ -243,10 +245,10 @@ namespace Penumbra.Dialogue
                     goalText.gameObject.SetActive(true);
 
                 }
-                aoIniciarMissao.Invoke();
+                aoIniciarMissao.Invoke();          
             }
         }
-
+            
         public void LiberarDialogoAposConserto()
         {
             lanternaConsertada = true;
@@ -255,12 +257,9 @@ namespace Penumbra.Dialogue
         }
 
         private void IniciarCutscene(){
-
             if (diretorCutscene == null) return;
-
             emCutscene = true;
             promptText.gameObject.SetActive(false);
-
             // Trava o movimento do jogador
             suspended.Clear();
             if (player != null)
@@ -268,11 +267,9 @@ namespace Penumbra.Dialogue
                 var animadorLucy = player.GetComponentInChildren<Animator>();
                 if (animadorLucy != null)
                     animadorLucy.SetBool("IsRunning", false);
-
                 var rb = player.GetComponent<Rigidbody>();
                 if (rb != null)
                     rb.linearVelocity = Vector3.zero;
-
                 foreach (var behaviour in player.GetComponentsInChildren<MonoBehaviour>())
                 {
                     if (behaviour == null || !behaviour.enabled) continue;
@@ -282,9 +279,10 @@ namespace Penumbra.Dialogue
                     behaviour.enabled = false;
                 }
             }
-
             diretorCutscene.stopped -= AoTerminarCutscene;
             diretorCutscene.stopped += AoTerminarCutscene;
+            diretorCutscene.extrapolationMode = DirectorWrapMode.None;
+            diretorCutscene.time = 0;
             diretorCutscene.Play();
         }
 
@@ -292,9 +290,26 @@ namespace Penumbra.Dialogue
         {
             diretorCutscene.stopped -= AoTerminarCutscene;
             if (diretorCutscene != null && diretorCutscene.transform.parent != null)
-            diretorCutscene.transform.parent.gameObject.SetActive(false);
+            diretorCutscene.transform.parent.gameObject.SetActive(false);            
+            StartCoroutine(MostrarAvisoDaLia());
+        }
+
+        private IEnumerator MostrarAvisoDaLia()
+        {
+            if (bolinhas != null)
+                bolinhas.SeguindoLia();
+            if (goalText != null)
+            {
+                goalText.text = "Lia está te seguindo.";
+                goalText.gameObject.SetActive(true);
+            }
+            yield return new WaitForSecondsRealtime(6f);
+            if (goalText != null)
+                goalText.gameObject.SetActive(false);
             emCutscene = false;
-            RestoreWorld();
+            RestoreWorld();                        
+            if (!string.IsNullOrWhiteSpace(cenaDepoisDaLia))
+                SceneManager.LoadScene(cenaDepoisDaLia);
         }
 
         private void RestoreWorld()
@@ -307,6 +322,7 @@ namespace Penumbra.Dialogue
 
         private void OnDisable()
         {
+            if (diretorCutscene != null) diretorCutscene.stopped -= AoTerminarCutscene;
             CloseDialogue(false);
             if (canvas != null) canvas.gameObject.SetActive(false);
         }
@@ -331,7 +347,6 @@ namespace Penumbra.Dialogue
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
-
             panel = new GameObject("CaixaDialogo", typeof(RectTransform), typeof(Image));
             panel.transform.SetParent(root.transform, false);
             RectTransform rect = panel.GetComponent<RectTransform>();
@@ -344,7 +359,6 @@ namespace Penumbra.Dialogue
                 image.color = Color.white;
             }
             image.raycastTarget = false;
-
             speakerText = MakeText("Nome", panel.transform, 30, TextAnchor.MiddleCenter,
             new Vector2(0.075f, 0.75f), new Vector2(0.26f, 0.89f));
             lineText = MakeText("Fala", panel.transform, 30, TextAnchor.UpperLeft,

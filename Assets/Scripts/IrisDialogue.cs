@@ -134,7 +134,6 @@ namespace Penumbra.Dialogue
                 }
                 return;
             }
-
             bool nearby = false;
             if (player != null)
             {
@@ -288,7 +287,6 @@ namespace Penumbra.Dialogue
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = .5f;
-
             panel = new GameObject("CaixaDialogo", typeof(RectTransform), typeof(Image));
             panel.transform.SetParent(root.transform, false);
             SetRect(panel.GetComponent<RectTransform>(), new Vector2(.06f, .04f), new Vector2(.94f, .32f));
@@ -300,7 +298,6 @@ namespace Penumbra.Dialogue
                 image.color = Color.white;
             }
             image.raycastTarget = false;
-
             speakerText = MakeText("Nome", panel.transform, 30, TextAnchor.MiddleCenter,
                 new Vector2(.075f, .75f), new Vector2(.26f, .89f));
             lineText = MakeText("Fala", panel.transform, 30, TextAnchor.UpperLeft,

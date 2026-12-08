@@ -45933,7 +45933,7 @@ Transform:
   m_GameObject: {fileID: 1174357975}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.085, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -63366,14 +63366,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   currentMode: 1
-  speed: 6
-  grountDist: 0.8
+  speedPlataforma: 6
+  speedTopDown: 4.5
+  maxSlopeAngle: 50
+  stickToGround: 2
   jumpForce: 4
   groundCheckDistance: 0.2
   terrainLayer:
     serializedVersion: 2
     m_Bits: 64
   rb: {fileID: 1650248566}
+  col: {fileID: 0}
   cameraModeController: {fileID: 588882952}
   sr: {fileID: 713118535}
   comLanterna: 0
@@ -63457,6 +63460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 10
   maxHealth: 10
+  reiniciarCenaAoMorrer: 0
   invulnerabilityTime: 1
 --- !u!1 &1650879236 stripped
 GameObject:

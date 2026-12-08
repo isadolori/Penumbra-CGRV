@@ -1283,6 +1283,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -10470,6 +10478,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -11650,6 +11666,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 2
@@ -11922,6 +11946,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 3
@@ -12224,6 +12256,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 3
@@ -13910,6 +13950,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 3
@@ -14186,6 +14234,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 2
@@ -14778,6 +14834,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 283410170173295028, guid: 99ba478166977783b5faa84c6267d7e2, type: 3}
   m_PrefabInstance: {fileID: 1659245740}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1698222034 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8876896338408018663, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+  m_PrefabInstance: {fileID: 340766602}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1720971642
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15306,6 +15367,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6121153439242365434, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1698222034}
+    - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1283063898}
     - target: {fileID: 7033302467989107754, guid: bbe95b37c9b85c14afeabea088dca250, type: 3}
       propertyPath: waypoints.Array.size
       value: 3

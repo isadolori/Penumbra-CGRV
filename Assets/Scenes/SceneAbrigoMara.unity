@@ -614,6 +614,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Side Roof (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4792173463819279701, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5317318275345942511, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.04793167
@@ -1070,7 +1074,7 @@ GameObject:
   - component: {fileID: 214949405}
   - component: {fileID: 214949404}
   - component: {fileID: 214949403}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1374,6 +1378,10 @@ PrefabInstance:
     - target: {fileID: 4792173463819279701, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
       propertyPath: m_Name
       value: Side Roof
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792173463819279701, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5317318275345942511, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1957,7 +1965,7 @@ GameObject:
   - component: {fileID: 289472568}
   - component: {fileID: 289472567}
   - component: {fileID: 289472566}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2069,7 +2077,7 @@ GameObject:
   - component: {fileID: 305036520}
   - component: {fileID: 305036519}
   - component: {fileID: 305036518}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2311,6 +2319,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Viga transversal
       objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2542,7 +2554,7 @@ GameObject:
   - component: {fileID: 380914000}
   - component: {fileID: 380913999}
   - component: {fileID: 380913998}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2920,6 +2932,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3081,6 +3097,10 @@ PrefabInstance:
       value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 267955263}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: faceCamera
       value: 0
       objectReference: {fileID: 0}
@@ -3098,30 +3118,90 @@ PrefabInstance:
       objectReference: {fileID: -1686180312, guid: 71f144f0b3e6e51448c0a0b8008bd5c8, type: 3}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 868259902}
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 11500000, guid: 93cf2d90be745bcea68d9d9a2853d0fd, type: 3}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: set_name
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 700000001}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: IrAoArquivo
       objectReference: {fileID: 0}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEditor.MonoScript, UnityEditor.CoreModule
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: RotaDaIris
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: RotaDaIris, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
       propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluir.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
+      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 100100006, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
@@ -3136,34 +3216,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 94493f4b1f6c1b34a93320aceda8ec07, type: 2}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 700000001}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RotaDaIris, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: IrAoArquivo
-      objectReference: {fileID: 0}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 100100005, guid: 100bcb20a0115553824b2853d8327d40, type: 3}
-      propertyPath: aoConcluirArquivo.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3321,6 +3373,10 @@ PrefabInstance:
     - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
       propertyPath: m_Name
       value: Viga transversal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3952,6 +4008,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4868900779101892408, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
   m_PrefabInstance: {fileID: 681493300}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &700000001 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 710003, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
+  m_PrefabInstance: {fileID: 1669450773}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93cf2d90be745bcea68d9d9a2853d0fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotaDaIris
 --- !u!1001 &702054805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4019,6 +4086,10 @@ PrefabInstance:
     - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
       propertyPath: m_Name
       value: Viga transversal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4238,6 +4309,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4381,6 +4456,10 @@ PrefabInstance:
     - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
       propertyPath: m_Name
       value: Viga transversal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5143,6 +5222,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5599,17 +5682,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 227902859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &868259902 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 710003, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
-  m_PrefabInstance: {fileID: 1669450773}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93cf2d90be745bcea68d9d9a2853d0fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RotaDaIris
 --- !u!1 &871522289
 GameObject:
   m_ObjectHideFlags: 0
@@ -5823,6 +5895,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Side Roof
       objectReference: {fileID: 0}
+    - target: {fileID: 4792173463819279701, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5317318275345942511, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.04793167
@@ -5940,6 +6016,10 @@ PrefabInstance:
     - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
       propertyPath: m_Name
       value: Forro de madeira
+      objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6515,7 +6595,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 958570780}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Teto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6576,6 +6656,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 272557075880940772, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4460783691467994665, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: m_Name
       value: Main Camera
@@ -6835,7 +6919,7 @@ GameObject:
   - component: {fileID: 984747388}
   - component: {fileID: 984747387}
   - component: {fileID: 984747386}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7211,7 +7295,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1058527628}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Paredes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7522,6 +7606,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7673,6 +7761,10 @@ PrefabInstance:
     - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
       propertyPath: m_Name
       value: Forro de madeira
+      objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8018,6 +8110,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Viga transversal
       objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8302,6 +8398,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Viga transversal
       objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8390,7 +8490,7 @@ GameObject:
   - component: {fileID: 1199716478}
   - component: {fileID: 1199716477}
   - component: {fileID: 1199716476}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9051,6 +9151,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9252,6 +9356,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9387,6 +9495,10 @@ PrefabInstance:
     - target: {fileID: 313504167409424424, guid: 4afb608e9cc2fa74d8b77821ee2956ec, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694527350521005290, guid: 4afb608e9cc2fa74d8b77821ee2956ec, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4694527350521005290, guid: 4afb608e9cc2fa74d8b77821ee2956ec, type: 3}
       propertyPath: Target.TrackingTarget
@@ -9535,6 +9647,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Viga transversal
       objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9613,6 +9729,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Viga transversal
       objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9686,6 +9806,10 @@ PrefabInstance:
     - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
       propertyPath: m_Name
       value: Forro de madeira
+      objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11522,6 +11646,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11810,6 +11938,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11832,7 +11964,7 @@ GameObject:
   - component: {fileID: 1549060951}
   - component: {fileID: 1549060950}
   - component: {fileID: 1549060949}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12608,6 +12740,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12930,6 +13066,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Side Roof (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4792173463819279701, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5317318275345942511, guid: 6cac07dc40afbf34d9c3fde567b1bea0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 28.108746
@@ -13191,6 +13331,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13421,6 +13565,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Viga transversal
       objectReference: {fileID: 0}
+    - target: {fileID: 7774922839359261179, guid: 50ba3a1147e7f144baf5f6ed62486ee8, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13494,6 +13642,10 @@ PrefabInstance:
     - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
       propertyPath: m_Name
       value: Forro de madeira
+      objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14458,7 +14610,7 @@ GameObject:
   - component: {fileID: 2001225034}
   - component: {fileID: 2001225033}
   - component: {fileID: 2001225032}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14622,6 +14774,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14683,6 +14839,10 @@ PrefabInstance:
     - target: {fileID: 3270749690647722494, guid: 638adac959eeff345904218d48041462, type: 3}
       propertyPath: m_Name
       value: Corner Side Roof 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3270749690647722494, guid: 638adac959eeff345904218d48041462, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3919528001941346347, guid: 638adac959eeff345904218d48041462, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -14927,6 +15087,10 @@ PrefabInstance:
     - target: {fileID: 8453611877732477280, guid: 5775b4a641de173438a71a5da1bfb97a, type: 3}
       propertyPath: m_Name
       value: Corner side Roof
+      objectReference: {fileID: 0}
+    - target: {fileID: 8453611877732477280, guid: 5775b4a641de173438a71a5da1bfb97a, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9086737488545067994, guid: 5775b4a641de173438a71a5da1bfb97a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15330,6 +15494,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forro de madeira
       objectReference: {fileID: 0}
+    - target: {fileID: 5249543340345390466, guid: 846ca3aac83e4684fb63887339ad1f95, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15531,17 +15699,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e9267ea7ab854749ad9c771214890c1, type: 3}
---- !u!114 &700000001 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 710003, guid: 36a4acd77d6e5c5dbc077439b983e9af, type: 3}
-  m_PrefabInstance: {fileID: 1669450773}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93cf2d90be745bcea68d9d9a2853d0fd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::RotaDaIris
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

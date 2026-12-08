@@ -29,7 +29,7 @@ public sealed class TransicaoDeCena : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (ativado) return;
+        if (!isActiveAndEnabled || ativado) return;
         var player = other.GetComponentInParent<PlayerController>();
         if (player == null) return;
         if (string.IsNullOrWhiteSpace(nomeDaCena) || !Application.CanStreamedLevelBeLoaded(nomeDaCena))

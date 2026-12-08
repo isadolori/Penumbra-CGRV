@@ -347,7 +347,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 34764871}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: GameModeZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3342,11 +3342,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -13907,11 +13907,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -17921,7 +17921,7 @@ GameObject:
   - component: {fileID: 305313526}
   - component: {fileID: 305313525}
   - component: {fileID: 305313524}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Terrain Estrada 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23340,17 +23340,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 272557075880940772, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4460783691467994665, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: m_Name
       value: Main Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 5247160329548777454, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1559118664}
     - target: {fileID: 7390914192964388338, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1220470475}
     - target: {fileID: 8876896338408018663, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.37544
+      value: 10.25
       objectReference: {fileID: 0}
     - target: {fileID: 8876896338408018663, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -23644,7 +23652,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortaEngrenagem
   textoUsarEngrenagem: {fileID: 2094659690}
   textoSemEngrenagem: {fileID: 85523730}
-  cenaAoAbrir: SceneAbrigoMara
   aoAbrirPorta:
     m_PersistentCalls:
       m_Calls:
@@ -23660,6 +23667,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  cenaAoAbrir: SceneAbrigoMara
 --- !u!1 &634658238 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2173200366166746024, guid: 962b3bc8cfb64ac4cbdf99003a38ce22, type: 3}
@@ -31054,10 +31062,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 305377053012763246, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 2048
+      objectReference: {fileID: 0}
+    - target: {fileID: 1164899862827950482, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 2028000993}
+    - target: {fileID: 1971871088370590198, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1971871088370590198, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: mao
       value: 
       objectReference: {fileID: 1304672102}
+    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: duracao
+      value: 1.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: usarTeclaR
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367355718809941316, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: currentMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367355718809941316, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: terrainLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 3367355718809941316, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: cameraModeController
       value: 
@@ -31066,9 +31106,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6354454812239313084, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: reiniciarCenaAoMorrer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7503253803241410049, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.37544
+      value: 10.25
       objectReference: {fileID: 0}
     - target: {fileID: 7503253803241410049, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -31105,18 +31149,6 @@ PrefabInstance:
     - target: {fileID: 7503253803241410049, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
-      propertyPath: usarTeclaR
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2340000711182810612, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
-      propertyPath: duracao
-      value: 1.45
-      objectReference: {fileID: 0}
-    - target: {fileID: 6354454812239313084, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
-      propertyPath: reiniciarCenaAoMorrer
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31178,7 +31210,7 @@ Transform:
   m_GameObject: {fileID: 867043387}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 27.26, y: 0, z: 0}
+  m_LocalPosition: {x: 50.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31196,8 +31228,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f92867f538a8d4f4ba5cb342a482f910, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameModeZone
-  player: {fileID: 0}
-  cameraController: {fileID: 0}
+  player: {fileID: 1559118664}
+  cameraController: {fileID: 1448165233}
 --- !u!65 &867043390
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31208,16 +31240,16 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 55, y: 6, z: 30}
+  m_Size: {x: 100, y: 6, z: 30}
   m_Center: {x: 0, y: 2, z: 0}
 --- !u!1 &870094417 stripped
 GameObject:
@@ -49159,11 +49191,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -49413,11 +49445,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -59065,6 +59097,17 @@ MonoBehaviour:
   wallRenderer: {fileID: 0}
   transparentMaterials:
   - {fileID: 2100000, guid: 7a606e60c15d0e54a999d12bb8df33ea, type: 2}
+--- !u!114 &1559118664 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3367355718809941316, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+  m_PrefabInstance: {fileID: 844390265}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 508d0018f5c65ec458b8daf143cc3d13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1562994110 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2847904649854760659, guid: 962b3bc8cfb64ac4cbdf99003a38ce22, type: 3}
@@ -65601,11 +65644,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 2
@@ -70670,7 +70713,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 313504167409424424, guid: 4afb608e9cc2fa74d8b77821ee2956ec, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.37544
+      value: 10.25
       objectReference: {fileID: 0}
     - target: {fileID: 313504167409424424, guid: 4afb608e9cc2fa74d8b77821ee2956ec, type: 3}
       propertyPath: m_LocalPosition.y
@@ -71224,6 +71267,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3226495018090173477, guid: 778b4323b8b53d942a8e2263c166eec4, type: 3}
+--- !u!4 &2028000993 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8876896338408018663, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+  m_PrefabInstance: {fileID: 602288435}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2033114996 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1121545160238591446, guid: 962b3bc8cfb64ac4cbdf99003a38ce22, type: 3}
@@ -71664,11 +71712,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
@@ -72035,11 +72083,11 @@ PrefabInstance:
     - target: {fileID: 6121153439242365434, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2028000993}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1220470476}
     - target: {fileID: 7033302467989107754, guid: f14cacfe6816f9a409d69bc746a35d74, type: 3}
       propertyPath: waypoints.Array.size
       value: 4

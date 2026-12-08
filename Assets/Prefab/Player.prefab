@@ -241,7 +241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 6
   maxHealth: 6
-  reiniciarCenaAoMorrer: 0
+  reiniciarCenaAoMorrer: 1
   invulnerabilityTime: 1
 --- !u!1 &8360152820662878371
 GameObject:

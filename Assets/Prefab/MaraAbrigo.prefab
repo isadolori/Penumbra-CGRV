@@ -57,8 +57,8 @@ MonoBehaviour:
   etapaInicial: 2
   molduraDialogo: {fileID: 4567298598502439368, guid: 573472bdaa103844d9138a7cf23d7646, type: 3}
   quadrosDescansando:
-  - {fileID: 8849842837192334906, guid: 7879cd43687f50bc943083e3d71831fd, type: 3}
-  - {fileID: 3477259460265792844, guid: 7879cd43687f50bc943083e3d71831fd, type: 3}
+  - {fileID: 7062987730169983174, guid: 71f144f0b3e6e51448c0a0b8008bd5c8, type: 3}
+  - {fileID: -1686180312, guid: 71f144f0b3e6e51448c0a0b8008bd5c8, type: 3}
   tempoPorQuadroDescanso: 0.45
   aoConcluir:
     m_PersistentCalls:

@@ -182,7 +182,7 @@ public sealed class LutaDoNucleo : MonoBehaviour
 
     void OnGUI()
     {
-        if (!lucy || lucy.IsDead) return;
+        if (!lucy || lucy.IsDead || Time.timeScale == 0f) return;
         if (legenda==null) legenda=new GUIStyle(GUI.skin.box){alignment=TextAnchor.MiddleCenter,fontSize=16,wordWrap=true};
         string texto;
         switch(fase){

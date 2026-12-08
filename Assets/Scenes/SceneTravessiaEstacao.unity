@@ -1103,6 +1103,10 @@ PrefabInstance:
       propertyPath: currentMode
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3367355718809941316, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+      propertyPath: cameraModeController
+      value: 
+      objectReference: {fileID: 359564372}
     - target: {fileID: 4338998851414593128, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2430,6 +2434,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2525848026362672361, guid: 778b4323b8b53d942a8e2263c166eec4, type: 3}
+--- !u!114 &359564372 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7390914192964388338, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+  m_PrefabInstance: {fileID: 1082252332}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a0d813037debcc41b9d65b64430e04c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraModeController
 --- !u!1001 &370308055
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7538,6 +7553,10 @@ PrefabInstance:
       propertyPath: m_BackGroundColor.r
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 272557075880940772, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2070139528917650990, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: m_ClearFlags
       value: 2
@@ -7562,6 +7581,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Main Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 5247160329548777454, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1348493818}
     - target: {fileID: 7390914192964388338, guid: 504289a98e257c8498e19d75f23de77f, type: 3}
       propertyPath: player
       value: 
@@ -9465,6 +9488,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3156706591274318225, guid: 3bae3e09cebd4e1b17ddbb14e2de9f71, type: 3}
   m_PrefabInstance: {fileID: 1337814390}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1348493818 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3367355718809941316, guid: 5a5990e2a20021d4297a5e25c3709de8, type: 3}
+  m_PrefabInstance: {fileID: 133086528}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 508d0018f5c65ec458b8daf143cc3d13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!64 &1354959758
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11797,7 +11831,7 @@ GameObject:
   - component: {fileID: 1748445523}
   - component: {fileID: 1748445522}
   - component: {fileID: 1748445521}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Terrain Travessia
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12190,6 +12224,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  cenaAoAbrir: 
 --- !u!64 &1782425350
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15415,6 +15450,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  cenaAoAbrir: 
 --- !u!64 &2014767816
 MeshCollider:
   m_ObjectHideFlags: 0

@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour
     public Animator anim;
     public RuntimeAnimatorController animatorComLanterna;
     private RuntimeAnimatorController animatorSemLanterna;
+    public Vector3 DirecaoMovimento { get; private set; }
     private bool isGrounded;
     private Vector3 groundNormal = Vector3.up;
     private float groundAngle;
@@ -95,6 +96,8 @@ public class PlayerController : MonoBehaviour
         CheckGround();
 
         Vector3 move = GetMoveDirection();
+        if (currentMode == GameMode.TopDown && move.sqrMagnitude > 0.001f)
+            DirecaoMovimento = move.normalized;
         float spd = currentMode == GameMode.Platformer ? speedPlataforma : speedTopDown;
         Vector3 horizontal = move * spd;
 
@@ -169,10 +172,7 @@ public class PlayerController : MonoBehaviour
         Bounds b = col.bounds;
         float castRadius = Mathf.Min(b.extents.x, b.extents.z) * 0.9f;
         float dist = (b.extents.y - castRadius) + groundCheckDistance;
-
         int mask = terrainLayer.value != 0 ? terrainLayer.value : Physics.DefaultRaycastLayers;
-
-      
         if (Physics.SphereCast(b.center, castRadius, Vector3.down, out RaycastHit hit,
             dist, mask, QueryTriggerInteraction.Ignore))
         {
@@ -240,11 +240,11 @@ public class PlayerController : MonoBehaviour
         return (positiveKey.isPressed ? 1f : 0f) - (negativeKey.isPressed ? 1f : 0f);
     }
 
-
     public void SetGameMode(GameMode mode)
     {
         if (currentMode == mode) return;
         currentMode = mode;
+        DirecaoMovimento = Vector3.zero;
         if (rb == null) rb = GetComponent<Rigidbody>();
         if (rb == null) return;
         // Lock the lateral plane at the current depth, never teleport to Z = 0.

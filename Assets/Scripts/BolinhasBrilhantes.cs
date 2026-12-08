@@ -1,37 +1,72 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BolinhasBrilhantes : MonoBehaviour
 {
     public Transform lucy;
     public SpriteRenderer visualLucy;
-
     public Sprite[] lia;
     public Sprite[] mara;
     public Sprite[] iris;
     public Sprite[] nora;
-
     public float distancia = 0.7f;
     public float altura = 1.2f;
     public float velocidade = 6f;
     public float tamanho = 0.65f;
-
     private static readonly bool[] seguindo = new bool[4];
+    private static BolinhasBrilhantes ativa;
+    private PlayerController movimento;
+    public enum Companheira { Lia, Mara, Iris, Nora }
     private readonly SpriteRenderer[] bolinhas = new SpriteRenderer[4];
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+
     private static void ReiniciarPartida()
     {
-        for (int i = 0; i < seguindo.Length; i++)
-            seguindo[i] = false;
+        ativa = null;
+        System.Array.Clear(seguindo, 0, seguindo.Length);
     }
 
-    private void Start()
+    private void AoCarregarCena(Scene cena, LoadSceneMode modo)
     {
-        for (int i = 0; i < seguindo.Length; i++)
+        if (modo == LoadSceneMode.Additive && lucy != null) return;
+
+        if (cena.name == "SceneTelaInicial")
+            System.Array.Clear(seguindo, 0, seguindo.Length);
+        movimento = null;
+        foreach (GameObject raiz in cena.GetRootGameObjects())
         {
+            movimento = raiz.GetComponentInChildren<PlayerController>();
+            if (movimento != null) break;
+        }
+        lucy = movimento != null ? movimento.transform : null;
+        visualLucy = movimento != null ? movimento.sr : null;
+        for (int i = 0; i < bolinhas.Length; i++)
+        {
+            if (bolinhas[i] != null)
+                Destroy(bolinhas[i].gameObject);
+            bolinhas[i] = null;
             if (seguindo[i])
                 CriarBolinha(i);
         }
+    }
+
+    private void Awake()
+    {
+        if (ativa != null && ativa != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        ativa = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += AoCarregarCena;
+    }
+
+    private void OnDestroy()
+    {
+        if (ativa != this) return;
+        SceneManager.sceneLoaded -= AoCarregarCena;
+        ativa = null;
     }
 
     public void SeguindoLia() => ComecarASeguir(0);
@@ -41,35 +76,37 @@ public class BolinhasBrilhantes : MonoBehaviour
 
     private void ComecarASeguir(int indice)
     {
+        Desbloquear((Companheira)indice);
+    }
+
+    public static void Desbloquear(Companheira companheira)
+    {
+        int indice = (int)companheira;
+        if (indice < 0 || indice >= seguindo.Length) return;
         seguindo[indice] = true;
-        CriarBolinha(indice);
+        if (ativa != null)
+            ativa.CriarBolinha(indice);
     }
 
     private void CriarBolinha(int indice)
     {
         if (lucy == null || bolinhas[indice] != null)
             return;
-
         Sprite[] frames = PegarFrames(indice);
-
         if (frames == null || frames.Length == 0)
             return;
-
         GameObject objeto = new GameObject("Bolinha " + Nome(indice));
         objeto.transform.SetParent(transform);
         objeto.transform.localScale = Vector3.one * tamanho;
         objeto.transform.position = lucy.position + Vector3.up * altura;
-
         SpriteRenderer visual = objeto.AddComponent<SpriteRenderer>();
         visual.sprite = frames[0];
-
         if (visualLucy != null)
         {
             visual.sortingLayerID = visualLucy.sortingLayerID;
             visual.sortingOrder = visualLucy.sortingOrder + 1;
             visual.transform.rotation = visualLucy.transform.rotation;
         }
-
         bolinhas[indice] = visual;
     }
 
@@ -77,35 +114,25 @@ public class BolinhasBrilhantes : MonoBehaviour
     {
         if (lucy == null)
             return;
-
         int posicao = 0;
         float lado = visualLucy != null && visualLucy.flipX ? 1f : -1f;
-
         for (int i = 0; i < bolinhas.Length; i++)
         {
             SpriteRenderer visual = bolinhas[i];
-
             if (visual == null)
                 continue;
-
             posicao++;
-
             float flutuacao = Mathf.Sin(Time.unscaledTime * 3f + i) * 0.12f;
-
             Vector3 destino = lucy.position +
                 new Vector3(lado * distancia * posicao, altura + flutuacao, 0f);
-
             visual.transform.position = Vector3.Lerp(
                 visual.transform.position,
                 destino,
                 velocidade * Time.unscaledDeltaTime
             );
-
             if (visualLucy != null)
                 visual.transform.rotation = visualLucy.transform.rotation;
-
             Sprite[] frames = PegarFrames(i);
-
             if (frames != null && frames.Length > 0)
             {
                 int quadro = (int)(Time.unscaledTime * 8f) % frames.Length;
